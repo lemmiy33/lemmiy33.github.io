@@ -36,7 +36,7 @@ export const web3: Experience[] = [
 
 export const production: Experience[] = [
   {
-    title: "Production Assistant / Grip | Anak Kapal 47 (Kuching, Sarawak)",
+    title: "Production Assistant / Grip / 2nd Assistant Director | Anak Kapal 47 (Kuching, Sarawak)",
     meta: "2022 – 2024",
     bullets: [
       "Configured, mounted, and balanced lighting and camera support systems across major broadcast and commercial productions.",
