@@ -40,19 +40,7 @@ const projects = [
     tags: ["#NextJS", "#MongoDB", "#PyTorch"],
   },
   {
-    code: "FIELD / 02",
-    category: "Environmental & SIA" as Category,
-    title: "ISMP Sarikei - Limbang",
-    org: "JPS Malaysia (2025)",
-    lines: [
-      "Coastal corridor reconnaissance",
-      "Baseline terrain data gathering",
-      "Technical photographic logging",
-    ],
-    tags: ["#GPS", "#FieldSurvey", "#GIS"],
-  },
-  {
-    code: "DIT / 03",
+    code: "DIT / 02",
     category: "DIT & Systems" as Category,
     title: "Checksum Ingestion & Asset Archival",
     org: "21 Ways Film (2021)",
@@ -63,18 +51,111 @@ const projects = [
     ],
     tags: ["#DataIntegrity", "#DIT", "#Storage"],
   },
-  {
-    code: "SIA / 04",
+  ...[
+    {
+      code: "ISMP",
+      title: "Integrated Shoreline Management Plan — Sarikei–Limbang",
+      org: "JPS Malaysia (2025) · Field Reconnaissance",
+      lines: [
+        "Field reconnaissance & ground-truth documentation for shoreline and erosion control planning",
+        "Baseline field data gathering",
+        "Coastal terrain mapping & multi-point visual documentation",
+      ],
+      tags: ["#Shoreline", "#FieldSurvey", "#Mapping"],
+    },
+    {
+      code: "SES",
+      title: "Socio-Economic Survey — Kajian Jambatan Labuan–Sabah",
+      org: "Enumerator / Field Reconnaissance Surveyor / Photographer",
+      lines: [
+        "Quantitative socioeconomic surveys with community stakeholders",
+        "Systematic ground reconnaissance & technical photography",
+        "Demographic data gathering, enumeration & validation",
+      ],
+      tags: ["#SES", "#Enumeration", "#DataValidation"],
+    },
+    {
+      code: "EMP",
+      title: "Environmental Management Plan — Mixed Development, KCLD Kuching",
+      org: "Swasta DUBS Sarawak · Environmental Field Officer",
+      lines: [
+        "On-site environmental compliance monitoring (Lot 3472, Block 10)",
+        "Audited mitigation for SOHO/hostel/commercial development",
+        "Statutory EMP reporting & mitigation tracking",
+      ],
+      tags: ["#EMP", "#Compliance", "#Audit"],
+    },
+    {
+      code: "SIA",
+      title: "Social Impact Assessment — Bukit Assek Redevelopment, Sibu",
+      org: "LCDA / PELITA (2021 – 2023) · Surveyor / Photographer",
+      lines: [
+        "Baseline field assessments & community layout verification",
+        "Structured photographic surveys for the master plan",
+        "Spatial ground verification & impact assessment support",
+      ],
+      tags: ["#SIA", "#UrbanPlanning", "#Baseline"],
+    },
+    {
+      code: "EMR",
+      title: "Environmental Monitoring Report — Opencast Mine MEM-B1, Mukah-Balingian",
+      org: "Sri Datai Mining Sdn Bhd (2021) · Field Reconnaissance / Photographer",
+      lines: [
+        "Scheduled environmental field inspections",
+        "Audited mitigation controls & visual verification logs",
+        "Regulatory compliance logging for statutory submissions",
+      ],
+      tags: ["#EMR", "#Mining", "#Compliance"],
+    },
+    {
+      code: "FS",
+      title: "Feasibility Study — Proposed Sut Nikal Dam, Kapit",
+      org: "JBALB Sarawak (2019 – 2021) · Surveyor / Photographer",
+      lines: [
+        "Catchment area reconnaissance in remote interior",
+        "Terrain & riverine baseline documentation",
+        "Hydrology baseline recording & technical data collection",
+      ],
+      tags: ["#Hydrology", "#Dam", "#RemoteSurvey"],
+    },
+    {
+      code: "MINE",
+      title: "BC3MW2 Coal Mine — Mukah",
+      org: "DID / JPS Sarawak (2020) · Surveyor / Photographer",
+      lines: [
+        "Drainage, hydrology & perimeter inspection around mine parcels",
+        "Hydrological observation & runoff inspection",
+        "Site integrity documentation",
+      ],
+      tags: ["#Hydrology", "#Runoff", "#Inspection"],
+    },
+    {
+      code: "EMR",
+      title: "Environmental Monitoring Report — BEM Coal Mining, Ulu Balingian",
+      org: "Sri Datai Mining Sdn Bhd (2019) · Surveyor / Photographer",
+      lines: [
+        "On-site monitoring surveys (ML/1/2016/10D)",
+        "Photographic tracking of mining runoff & rehabilitation",
+        "Statutory reporting & visual rehabilitation tracking",
+      ],
+      tags: ["#EMR", "#Rehabilitation", "#Monitoring"],
+    },
+    {
+      code: "RES",
+      title: "Resettlement of Kampung Dato — Sibu",
+      org: "LCDA / PELITA (2017 – 2018) · Surveyor / Photographer",
+      lines: [
+        "Documented household relocations & surveyed settlement zones",
+        "Cataloged physical site developments photographically",
+        "Longitudinal documentation & demographic tracking",
+      ],
+      tags: ["#Resettlement", "#Survey", "#Documentation"],
+    },
+  ].map((p, i) => ({
+    ...p,
+    code: `${p.code} / ${String(i + 3).padStart(2, "0")}`,
     category: "Environmental & SIA" as Category,
-    title: "SIA - Bukit Assek Redevelopment",
-    org: "LCDA / PELITA (2021 - 2023)",
-    lines: [
-      "Community socioeconomic surveys",
-      "Layout baseline data verification",
-      "Statutory master plan support",
-    ],
-    tags: ["#SIA", "#UrbanPlanning", "#Audit"],
-  },
+  })),
 ];
 
 const navLinks = [
