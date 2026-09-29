@@ -42,6 +42,7 @@ export const production: Experience[] = [
       "Configured, mounted, and balanced lighting and camera support systems across major broadcast and commercial productions.",
       "Enforced daily on-set safety protocols to safeguard equipment and crew in active production zones.",
       "Supervised end-to-end transport, packing, and location logistics for production equipment fleets.",
+      "Served as 2nd Assistant Director on Christmas Mirage (TVS 2023), Mamayat (Malaysia MADANI TVC 2023), and Homecoming (TVS Gawai Short Film 2024).",
     ],
     credits:
       "Homecoming (TVS Gawai Short Film 2024), Perjuangan Kamek (TVS Hari Sarawak 2024), Mamayat (Malaysia MADANI TVC 2023), Christmas Mirage (TVS 2023), Kahwin Kontrak (TVS Telemovie Drama), Adventure of the Lens (TVS Documentary Series), Make It Happen! (TVS Game Show).",
