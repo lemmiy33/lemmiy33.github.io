@@ -1,24 +1,221 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Alim Nasrudin — Full-Stack & Applied AI Developer" },
+      {
+        name: "description",
+        content:
+          "Portfolio of Alim Nasrudin: machine learning, modern frontend, and rigorous field data operations.",
+      },
+      { property: "og:title", content: "Alim Nasrudin — Full-Stack & Applied AI Developer" },
+      {
+        property: "og:description",
+        content:
+          "Selected projects across applied AI, environmental surveys, and data integrity systems.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
+const categories = ["All", "Full-Stack & AI", "Environmental & SIA", "DIT & Systems"] as const;
+type Category = (typeof categories)[number];
+
+const projects = [
+  {
+    code: "AI / 01",
+    category: "Full-Stack & AI" as Category,
+    title: "AI Predictive & Vector Pipeline",
+    org: "CENTEXS / Industry Tech",
+    lines: [
+      "Frontend: Next.js responsive UI",
+      "Backend: FastAPI + MongoDB Atlas",
+      "ML: Vector search indexing",
+    ],
+    tags: ["#NextJS", "#MongoDB", "#PyTorch"],
+  },
+  {
+    code: "FIELD / 02",
+    category: "Environmental & SIA" as Category,
+    title: "ISMP Sarikei - Limbang",
+    org: "JPS Malaysia (2025)",
+    lines: [
+      "Coastal corridor reconnaissance",
+      "Baseline terrain data gathering",
+      "Technical photographic logging",
+    ],
+    tags: ["#GPS", "#FieldSurvey", "#GIS"],
+  },
+  {
+    code: "DIT / 03",
+    category: "DIT & Systems" as Category,
+    title: "Checksum Ingestion & Asset Archival",
+    org: "21 Ways Film (2021)",
+    lines: [
+      "MD5/xxHash checksum validation",
+      "Zero-loss redundant multi-targets",
+      "Filesystem corruption recovery",
+    ],
+    tags: ["#DataIntegrity", "#DIT", "#Storage"],
+  },
+  {
+    code: "SIA / 04",
+    category: "Environmental & SIA" as Category,
+    title: "SIA - Bukit Assek Redevelopment",
+    org: "LCDA / PELITA (2021 - 2023)",
+    lines: [
+      "Community socioeconomic surveys",
+      "Layout baseline data verification",
+      "Statutory master plan support",
+    ],
+    tags: ["#SIA", "#UrbanPlanning", "#Audit"],
+  },
+];
+
+const navLinks = [
+  { label: "Tech & AI", href: "#projects" },
+  { label: "Field & Compliance", href: "#projects" },
+  { label: "Media & DIT", href: "#projects" },
+  { label: "Contact", href: "#contact" },
+];
+
 function Index() {
+  const [active, setActive] = useState<Category>("All");
+  const visible = active === "All" ? projects : projects.filter((p) => p.category === active);
+
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <div className="min-h-screen bg-background">
+      <div className="mx-auto w-full max-w-5xl px-6 sm:px-10">
+        <header className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 py-7 sm:flex sm:justify-between">
+          <span className="label-mono truncate">Alim Nasrudin</span>
+          <nav className="hidden gap-7 text-xs text-muted-foreground sm:flex">
+            {navLinks.map((l) => (
+              <a key={l.label} href={l.href} className="transition-colors hover:text-primary">
+                {l.label}
+              </a>
+            ))}
+          </nav>
+          <a href="#contact" className="text-xs text-muted-foreground sm:hidden">
+            Contact
+          </a>
+        </header>
+
+        <section className="border-b border-border py-16 sm:py-24">
+          <p className="label-mono">Hi, I&apos;m Alim Nasrudin</p>
+          <h1 className="mt-6 font-display text-4xl font-bold leading-[1.05] tracking-tight text-foreground sm:text-6xl">
+            Full-Stack &amp; Applied AI Developer
+          </h1>
+          <p className="mt-6 max-w-xl text-sm text-muted-foreground">
+            Bridging Machine Learning, Modern Frontend, and Rigorous Data Operations
+          </p>
+          <div className="mt-9 flex flex-wrap gap-3">
+            <a
+              href="#projects"
+              className="rounded-md bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
+            >
+              View Projects
+            </a>
+            <a
+              href="#contact"
+              className="rounded-md border border-border px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:border-primary hover:text-primary"
+            >
+              Request Technical CV
+            </a>
+          </div>
+        </section>
+
+        <section id="projects" className="border-b border-border py-16">
+          <p className="label-mono">Projects / Selected Work</p>
+          <h2 className="mt-5 font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+            Selected projects
+          </h2>
+
+          <div className="mt-7 flex flex-wrap gap-2">
+            {categories.map((c) => (
+              <button
+                key={c}
+                onClick={() => setActive(c)}
+                className={
+                  "rounded-full px-4 py-1.5 text-xs transition-colors " +
+                  (active === c
+                    ? "bg-primary text-primary-foreground"
+                    : "border border-border text-muted-foreground hover:text-primary")
+                }
+              >
+                {c}
+              </button>
+            ))}
+          </div>
+
+          <div className="mt-8 grid gap-5 md:grid-cols-2">
+            {visible.map((p) => (
+              <article
+                key={p.code}
+                className="rounded-lg border border-border bg-card p-4 transition-colors hover:border-primary/50"
+              >
+                <div className="panel-plate flex h-24 items-center px-5">
+                  <span className="font-mono text-lg tracking-[0.15em] text-primary/80">
+                    {p.code}
+                  </span>
+                </div>
+                <p className="label-mono mt-5">{p.category}</p>
+                <h3 className="mt-2 font-display text-lg font-semibold tracking-tight">
+                  {p.title}
+                </h3>
+                <p className="mt-1 text-xs text-muted-foreground">{p.org}</p>
+                <ul className="mt-4 space-y-1.5 text-xs text-muted-foreground">
+                  {p.lines.map((l) => (
+                    <li key={l}>{l}</li>
+                  ))}
+                </ul>
+                <div className="mt-4 flex flex-wrap gap-3 font-mono text-[0.65rem] text-primary/60">
+                  {p.tags.map((t) => (
+                    <span key={t}>{t}</span>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section id="contact" className="py-16">
+          <p className="label-mono">02 / Contact</p>
+          <h2 className="mt-5 font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+            Let&apos;s make something useful.
+          </h2>
+          <p className="mt-4 max-w-xl text-sm text-muted-foreground">
+            Open to thoughtful collaborations in software, applied AI, and systems that serve
+            people well.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-x-8 gap-y-2 text-xs text-muted-foreground">
+            <a href="mailto:lammly96@gmail.com" className="hover:text-primary">
+              lammly96@gmail.com
+            </a>
+            <span>Kuching, Sarawak</span>
+            <a href="tel:+60112131412" className="hover:text-primary">
+              +6011-2131-4121
+            </a>
+          </div>
+          <div className="mt-4 flex flex-wrap gap-x-8 gap-y-2 text-xs text-muted-foreground">
+            <a href="#" className="hover:text-primary">
+              GitHub
+            </a>
+            <a href="#" className="hover:text-primary">
+              LinkedIn
+            </a>
+            <span>MetaTrader 5 / Web3 Audit Log</span>
+          </div>
+        </section>
+
+        <footer className="border-t border-border py-8 text-[0.65rem] text-muted-foreground">
+          © 2026 Alim Nasrudin. Made with care in Sarawak.
+        </footer>
+      </div>
     </div>
   );
 }
