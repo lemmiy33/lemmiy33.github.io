@@ -1,0 +1,44 @@
+import { Link } from "@tanstack/react-router";
+import type { Experience } from "@/lib/experience";
+
+export function ExperiencePage({
+  code,
+  title,
+  intro,
+  items,
+}: {
+  code: string;
+  title: string;
+  intro: string;
+  items: Experience[];
+}) {
+  return (
+    <div className="min-h-screen bg-background">
+      <div className="mx-auto w-full max-w-4xl px-6 py-10 sm:px-10">
+        <Link to="/" hash="projects" className="label-mono hover:text-primary">
+          ← Back to projects
+        </Link>
+        <p className="label-mono mt-10 text-primary/80">{code}</p>
+        <h1 className="mt-3 font-display text-3xl font-semibold tracking-tight sm:text-4xl">
+          {title}
+        </h1>
+        <p className="mt-4 max-w-2xl text-sm text-muted-foreground">{intro}</p>
+        <div className="mt-10 space-y-5">
+          {items.map((e, i) => (
+            <article key={e.title} className="rounded-lg border border-border bg-card p-6">
+              <span className="font-mono text-xs text-primary/70">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <h2 className="mt-2 font-display text-lg font-semibold tracking-tight">{e.title}</h2>
+              <p className="mt-1 text-xs text-muted-foreground">{e.meta}</p>
+              <p className="label-mono mt-5">Scope &amp; Delivery</p>
+              <p className="mt-1 text-sm text-muted-foreground">{e.scope}</p>
+              <p className="label-mono mt-4">Technical Focus</p>
+              <p className="mt-1 text-sm text-muted-foreground">{e.focus}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
