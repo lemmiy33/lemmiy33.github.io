@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as ProjectsEnvironmentalRouteImport } from './routes/projects.environmental'
 import { Route as ProjectsProductionRouteImport } from './routes/projects.production'
 import { Route as ProjectsSocioeconomicRouteImport } from './routes/projects.socioeconomic'
+import { Route as ProjectsWeb3RouteImport } from './routes/projects.web3'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -34,18 +35,25 @@ const ProjectsSocioeconomicRoute = ProjectsSocioeconomicRouteImport.update({
   path: '/projects/socioeconomic',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProjectsWeb3Route = ProjectsWeb3RouteImport.update({
+  id: '/projects/web3',
+  path: '/projects/web3',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/projects/environmental': typeof ProjectsEnvironmentalRoute
   '/projects/production': typeof ProjectsProductionRoute
   '/projects/socioeconomic': typeof ProjectsSocioeconomicRoute
+  '/projects/web3': typeof ProjectsWeb3Route
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/projects/environmental': typeof ProjectsEnvironmentalRoute
   '/projects/production': typeof ProjectsProductionRoute
   '/projects/socioeconomic': typeof ProjectsSocioeconomicRoute
+  '/projects/web3': typeof ProjectsWeb3Route
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -53,6 +61,7 @@ export interface FileRoutesById {
   '/projects/environmental': typeof ProjectsEnvironmentalRoute
   '/projects/production': typeof ProjectsProductionRoute
   '/projects/socioeconomic': typeof ProjectsSocioeconomicRoute
+  '/projects/web3': typeof ProjectsWeb3Route
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -61,18 +70,21 @@ export interface FileRouteTypes {
     | '/projects/environmental'
     | '/projects/production'
     | '/projects/socioeconomic'
+    | '/projects/web3'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/projects/environmental'
     | '/projects/production'
     | '/projects/socioeconomic'
+    | '/projects/web3'
   id:
     | '__root__'
     | '/'
     | '/projects/environmental'
     | '/projects/production'
     | '/projects/socioeconomic'
+    | '/projects/web3'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -80,6 +92,7 @@ export interface RootRouteChildren {
   ProjectsEnvironmentalRoute: typeof ProjectsEnvironmentalRoute
   ProjectsProductionRoute: typeof ProjectsProductionRoute
   ProjectsSocioeconomicRoute: typeof ProjectsSocioeconomicRoute
+  ProjectsWeb3Route: typeof ProjectsWeb3Route
 }
 
 declare module '@tanstack/react-router' {
@@ -112,6 +125,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjectsSocioeconomicRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/projects/web3': {
+      id: '/projects/web3'
+      path: '/projects/web3'
+      fullPath: '/projects/web3'
+      preLoaderRoute: typeof ProjectsWeb3RouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -120,6 +140,7 @@ const rootRouteChildren: RootRouteChildren = {
   ProjectsEnvironmentalRoute: ProjectsEnvironmentalRoute,
   ProjectsProductionRoute: ProjectsProductionRoute,
   ProjectsSocioeconomicRoute: ProjectsSocioeconomicRoute,
+  ProjectsWeb3Route: ProjectsWeb3Route,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
