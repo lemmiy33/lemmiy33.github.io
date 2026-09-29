@@ -36,8 +36,12 @@ const projects = [
       "Frontend: Next.js responsive UI",
       "Backend: FastAPI + MongoDB Atlas",
       "ML: Vector search indexing",
+      "Web3: L2 tokenomics forensics (Immutable X)",
+      "Web3: Multi-chain settlements (TRON, BNB, BTTC)",
+      "Web3: Wallet & contract allowance security",
     ],
     tags: ["#NextJS", "#MongoDB", "#PyTorch"],
+    href: "/projects/web3" as const,
   },
   {
     code: "DIT / 02",

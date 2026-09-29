@@ -7,6 +7,33 @@ export type Experience = {
   credits?: string;
 };
 
+export const web3: Experience[] = [
+  {
+    title: "[WEB3 / ON-CHAIN] Layer-2 Gaming & Tokenomics Forensics",
+    meta: "Stack: Immutable X • Ethereum L2 • ERC-721 / ERC-1155",
+    bullets: [
+      "Audited 500M $GODS token distribution curves and staking yield mechanics.",
+      "Tested L2 gas-free minting and secondary market NFT liquidity dynamics.",
+    ],
+  },
+  {
+    title: "[WEB3 / SETTLEMENTS] Multi-Chain Asset Settlement Architecture",
+    meta: "Stack: TRON (TRC-20) • BNB Chain • BTTC • Arkham Intelligence",
+    bullets: [
+      "Scaled cross-chain liquidity routing with low-fee transactional mechanics.",
+      "Audited on-chain transaction flows using Arkham and public block explorers.",
+    ],
+  },
+  {
+    title: "[WEB3 / SECURITY] Multi-Wallet Key & Contract Allowance Hygiene",
+    meta: "Stack: Etherscan • Revoke.cash • Non-Custodial Wallets • Nexo",
+    bullets: [
+      "Structured an 8+ wallet ecosystem isolating DeFi risk from cold storage.",
+      "Audited smart contract allowances, managing real-time LTV CeFi/DeFi lending.",
+    ],
+  },
+];
+
 export const production: Experience[] = [
   {
     title: "Production Assistant / Grip | Anak Kapal 47 (Kuching, Sarawak)",
