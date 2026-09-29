@@ -1,9 +1,34 @@
 export type Experience = {
   title: string;
   meta: string;
-  scope: string;
-  focus: string;
+  scope?: string;
+  focus?: string;
+  bullets?: string[];
+  credits?: string;
 };
+
+export const production: Experience[] = [
+  {
+    title: "Production Assistant / Grip | Anak Kapal 47 (Kuching, Sarawak)",
+    meta: "2022 – 2024",
+    bullets: [
+      "Configured, mounted, and balanced lighting and camera support systems across major broadcast and commercial productions.",
+      "Enforced daily on-set safety protocols to safeguard equipment and crew in active production zones.",
+      "Supervised end-to-end transport, packing, and location logistics for production equipment fleets.",
+    ],
+    credits:
+      "Homecoming (TVS Gawai Short Film 2024), Perjuangan Kamek (TVS Hari Sarawak 2024), Mamayat (Malaysia MADANI TVC 2023), Christmas Mirage (TVS 2023), Kahwin Kontrak (TVS Telemovie Drama), Adventure of the Lens (TVS Documentary Series), Make It Happen! (TVS Game Show).",
+  },
+  {
+    title: "Production Assistant / Digital Imaging Technician (DIT) | 21 Ways Film (Kuching, Sarawak)",
+    meta: "2021",
+    bullets: [
+      "Implemented live footage data offloading, checksum integrity verification (MD5/hash check), and redundant multi-drive backups on location.",
+      "Tagged footage with standardized metadata schemas to ensure frictionless asset handoff to post-production teams.",
+      "Diagnosed and resolved technical file corruption, drive formatting errors, and peripheral connectivity issues on set.",
+    ],
+  },
+];
 
 export const environmental: Experience[] = [
   {

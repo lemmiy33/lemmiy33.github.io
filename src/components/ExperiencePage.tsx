@@ -31,10 +31,31 @@ export function ExperiencePage({
               </span>
               <h2 className="mt-2 font-display text-lg font-semibold tracking-tight">{e.title}</h2>
               <p className="mt-1 text-xs text-muted-foreground">{e.meta}</p>
-              <p className="label-mono mt-5">Scope &amp; Delivery</p>
-              <p className="mt-1 text-sm text-muted-foreground">{e.scope}</p>
-              <p className="label-mono mt-4">Technical Focus</p>
-              <p className="mt-1 text-sm text-muted-foreground">{e.focus}</p>
+              {e.scope && (
+                <>
+                  <p className="label-mono mt-5">Scope &amp; Delivery</p>
+                  <p className="mt-1 text-sm text-muted-foreground">{e.scope}</p>
+                </>
+              )}
+              {e.focus && (
+                <>
+                  <p className="label-mono mt-4">Technical Focus</p>
+                  <p className="mt-1 text-sm text-muted-foreground">{e.focus}</p>
+                </>
+              )}
+              {e.bullets && (
+                <ul className="mt-5 list-disc space-y-2 pl-5 text-sm text-muted-foreground">
+                  {e.bullets.map((b) => (
+                    <li key={b}>{b}</li>
+                  ))}
+                </ul>
+              )}
+              {e.credits && (
+                <>
+                  <p className="label-mono mt-5">Key Production Credits</p>
+                  <p className="mt-1 text-sm text-muted-foreground">{e.credits}</p>
+                </>
+              )}
             </article>
           ))}
         </div>
