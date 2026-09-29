@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 
 export const Route = createFileRoute("/")({
@@ -65,6 +65,7 @@ const projects = [
       "EMR BEM Coal Mining, Ulu Balingian (2019)",
     ],
     tags: ["#EMP", "#EMR", "#Hydrology", "#Compliance"],
+    href: "/projects/environmental" as const,
   },
   {
     code: "SIA / 04",
@@ -78,6 +79,7 @@ const projects = [
       "Stakeholder enumeration, demographic data & validation",
     ],
     tags: ["#SIA", "#SES", "#Resettlement", "#Survey"],
+    href: "/projects/socioeconomic" as const,
   },
 ];
 
@@ -182,6 +184,14 @@ function Index() {
                     <span key={t}>{t}</span>
                   ))}
                 </div>
+                {"href" in p && p.href && (
+                  <Link
+                    to={p.href}
+                    className="mt-5 inline-block font-mono text-xs text-primary hover:underline"
+                  >
+                    View full details →
+                  </Link>
+                )}
               </article>
             ))}
           </div>
