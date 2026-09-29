@@ -42,14 +42,15 @@ const projects = [
   {
     code: "DIT / 02",
     category: "DIT & Systems" as Category,
-    title: "Checksum Ingestion & Asset Archival",
-    org: "21 Ways Film (2021)",
+    title: "Film Production, Grip & DIT",
+    org: "Anak Kapal 47 (2022 – 2024) · 21 Ways Film (2021)",
     lines: [
-      "MD5/xxHash checksum validation",
-      "Zero-loss redundant multi-targets",
-      "Filesystem corruption recovery",
+      "Grip: lighting & camera support on TVS broadcast productions",
+      "On-set safety & equipment logistics",
+      "DIT: checksum offloads, redundant backups & metadata tagging",
     ],
-    tags: ["#DataIntegrity", "#DIT", "#Storage"],
+    tags: ["#Grip", "#DIT", "#DataIntegrity", "#Broadcast"],
+    href: "/projects/production" as const,
   },
   {
     code: "ENV / 03",
