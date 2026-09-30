@@ -220,10 +220,10 @@ function Index() {
           </div>
           <div className="mt-4 flex flex-wrap gap-x-8 gap-y-2 text-xs text-muted-foreground">
             <a href="#" className="hover:text-primary">
-              GitHub
+              GitHub - https://github.com/lemmiy33
             </a>
             <a href="#" className="hover:text-primary">
-              LinkedIn
+              LinkedIn - https://www.linkedin.com/in/lemmiy
             </a>
             <span>{"\n"}</span>
           </div>
