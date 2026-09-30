@@ -3,6 +3,7 @@ import { useState } from "react";
 import filmSetAsset from "@/assets/film-set.jpg.asset.json";
 import limbangMeetingAsset from "@/assets/limbang-meeting.jpg.asset.json";
 import siaSurveyAsset from "@/assets/sia-survey.jpg.asset.json";
+import codingLaptopAsset from "@/assets/coding-laptop.jpg.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -43,6 +44,8 @@ const projects = [
     ],
     tags: ["#NextJS", "#MongoDB", "\n"],
     href: "/projects/web3" as const,
+    image: codingLaptopAsset.url,
+    imageAlt: "Laptop showing JavaScript code in a code editor",
   },
   {
     code: "DIT / 02",
