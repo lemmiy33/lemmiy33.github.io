@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
+import filmSetAsset from "@/assets/film-set.jpg.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -53,6 +54,7 @@ const projects = [
     ],
     tags: ["#Grip", "#DIT", "#DataIntegrity", "#Broadcast"],
     href: "/projects/production" as const,
+    image: filmSetAsset.url,
   },
   {
     code: "ENV / 03",
@@ -167,11 +169,25 @@ function Index() {
                 key={p.code}
                 className="rounded-lg border border-border bg-card p-4 transition-colors hover:border-primary/50"
               >
-                <div className="panel-plate flex h-24 items-center px-5">
-                  <span className="font-mono text-lg tracking-[0.15em] text-primary/80">
-                    {p.code}
-                  </span>
-                </div>
+                {"image" in p && p.image ? (
+                  <div className="relative h-48 overflow-hidden rounded-md border border-border">
+                    <img
+                      src={p.image}
+                      alt="Film crew operating a camera on set"
+                      loading="lazy"
+                      className="h-full w-full object-cover object-[center_40%]"
+                    />
+                    <span className="absolute bottom-2 left-3 rounded bg-background/80 px-2 py-0.5 font-mono text-sm tracking-[0.15em] text-primary">
+                      {p.code}
+                    </span>
+                  </div>
+                ) : (
+                  <div className="panel-plate flex h-24 items-center px-5">
+                    <span className="font-mono text-lg tracking-[0.15em] text-primary/80">
+                      {p.code}
+                    </span>
+                  </div>
+                )}
                 <p className="label-mono mt-5">{p.category}</p>
                 <h3 className="mt-2 font-display text-lg font-semibold tracking-tight">
                   {p.title}
