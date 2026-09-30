@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import filmSetAsset from "@/assets/film-set.jpg.asset.json";
+import filmSetAsset from "@/assets/film-set-2.jpg.asset.json";
 import limbangMeetingAsset from "@/assets/limbang-meeting.jpg.asset.json";
 import siaSurveyAsset from "@/assets/sia-survey.jpg.asset.json";
 import codingLaptopAsset from "@/assets/coding-laptop.jpg.asset.json";
