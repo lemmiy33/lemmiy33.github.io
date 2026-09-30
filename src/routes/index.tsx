@@ -210,8 +210,8 @@ function Index() {
             people well.
           </p>
           <div className="mt-8 flex flex-wrap gap-x-8 gap-y-2 text-xs text-muted-foreground">
-            <a href="mailto:lammly96@gmail.com" className="hover:text-primary">
-              lammly96@gmail.com
+            <a href="mailto:lemmiy95@gmail.com" className="hover:text-primary">
+              lemmiy95@gmail.com
             </a>
             <span>Kuching, Sarawak</span>
             <a href="tel:+60112131412" className="hover:text-primary">
@@ -225,7 +225,7 @@ function Index() {
             <a href="#" className="hover:text-primary">
               LinkedIn
             </a>
-            <span>MetaTrader 5 / Web3 Audit Log</span>
+            <span>{"\n"}</span>
           </div>
         </section>
 
