@@ -115,7 +115,7 @@ function Index() {
         </header>
 
         <section className="border-b border-border py-16 sm:py-24">
-          <p className="label-mono">Hi, I&apos;m Alim Nasrudin</p>
+          <p className="label-mono !text-2xl sm:!text-3xl">Hi, I&apos;m Alim Nasrudin</p>
           <h1 className="mt-6 font-display text-4xl font-bold leading-[1.05] tracking-tight text-foreground sm:text-6xl">
             Full-Stack &amp; Applied AI Developer
           </h1>
@@ -139,7 +139,7 @@ function Index() {
         </section>
 
         <section id="projects" className="border-b border-border py-16">
-          <p className="label-mono">Projects / Selected Work</p>
+          <p className="label-mono !text-2xl sm:!text-3xl">Projects / Selected Work</p>
           <h2 className="mt-5 font-display text-2xl font-semibold tracking-tight sm:text-3xl">
             Selected projects
           </h2>
