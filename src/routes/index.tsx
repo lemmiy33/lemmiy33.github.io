@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import filmSetAsset from "@/assets/film-set.jpg.asset.json";
 import limbangMeetingAsset from "@/assets/limbang-meeting.jpg.asset.json";
+import siaSurveyAsset from "@/assets/sia-survey.jpg.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -89,6 +90,8 @@ const projects = [
     ],
     tags: ["#SIA", "#SES", "#Resettlement", "#Survey"],
     href: "/projects/socioeconomic" as const,
+    image: siaSurveyAsset.url,
+    imageAlt: "Socioeconomic field survey",
   },
 ];
 
