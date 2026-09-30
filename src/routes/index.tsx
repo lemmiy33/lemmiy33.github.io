@@ -35,9 +35,8 @@ const projects = [
     lines: [
       "Cloud, Data & AI: Cloud fundamentals, MongoDB Atlas (Database clusters & vector search index configurations), Data pipeline integrity, Metadata tagging schemas.",
       "Systems & Digital Operations: DIT offload workflows, Checksum verification (MD5/xxHash), Redundant storage (RAID/NAS/Cold backups), Hardware peripheral troubleshooting, OS & drive formatting.",
-      "Web3 & Decentralized Technologies: Blockchain network analysis (Ethereum, BNB Chain, TRON, L2 networks), On-chain explorer verification (Etherscan, BscScan, Tronscan), Wallet security, Smart contract approval hygiene.",
+      "Web3 & Decentralized Technologies: Blockchain network analysis, Wallet security, Smart contract approval hygiene.",
       "Technical Documentation & Compliance: Technical reporting, System compliance auditing, Baseline data gathering, Process mapping.",
-      "Productivity & Developer Tools: GitHub Copilot, MetaTrader 5 (MT5), Computer Applications in Business.",
     ],
     tags: ["#NextJS", "#MongoDB", "#PyTorch"],
     href: "/projects/web3" as const,
