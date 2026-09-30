@@ -91,7 +91,7 @@ const projects = [
     tags: ["#SIA", "#SES", "#Resettlement", "#Survey"],
     href: "/projects/socioeconomic" as const,
     image: siaSurveyAsset.url,
-    imageAlt: "Socioeconomic field survey",
+    imageAlt: "Group photo from a lecture hall session",
   },
 ];
 
