@@ -201,7 +201,7 @@ function Index() {
         </section>
 
         <section id="contact" className="py-16">
-          <p className="label-mono">02 / Contact</p>
+          <p className="label-mono !text-2xl sm:!text-3xl">02 / Contact</p>
           <h2 className="mt-5 font-display text-2xl font-semibold tracking-tight sm:text-3xl">
             Let&apos;s make something useful.
           </h2>
