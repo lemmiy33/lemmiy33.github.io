@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import filmSetAsset from "@/assets/film-set.jpg.asset.json";
+import limbangMeetingAsset from "@/assets/limbang-meeting.jpg.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -55,6 +56,7 @@ const projects = [
     tags: ["#Grip", "#DIT", "#DataIntegrity", "#Broadcast"],
     href: "/projects/production" as const,
     image: filmSetAsset.url,
+    imageAlt: "Film crew operating a camera on set",
   },
   {
     code: "ENV / 03",
@@ -71,6 +73,8 @@ const projects = [
     ],
     tags: ["#EMP", "#EMR", "#Hydrology", "#Compliance"],
     href: "/projects/environmental" as const,
+    image: limbangMeetingAsset.url,
+    imageAlt: "Project briefing at Pejabat Residen Bahagian Limbang",
   },
   {
     code: "SIA / 04",
@@ -173,7 +177,7 @@ function Index() {
                   <div className="relative h-48 overflow-hidden rounded-md border border-border">
                     <img
                       src={p.image}
-                      alt="Film crew operating a camera on set"
+                      alt={"imageAlt" in p ? p.imageAlt : ""}
                       loading="lazy"
                       className="h-full w-full object-cover object-[center_40%]"
                     />
