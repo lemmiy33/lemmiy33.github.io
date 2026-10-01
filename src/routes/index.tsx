@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import filmSetAsset from "@/assets/film-set-2.jpg.asset.json";
+import filmSetAsset from "@/assets/film-crew.jpg.asset.json";
 import limbangMeetingAsset from "@/assets/limbang-meeting.jpg.asset.json";
 import siaSurveyAsset from "@/assets/sia-survey.jpg.asset.json";
 import codingLaptopAsset from "@/assets/coding-laptop.jpg.asset.json";
@@ -60,7 +60,7 @@ const projects = [
     tags: ["#Grip", "#DIT", "#DataIntegrity", "#Broadcast"],
     href: "/projects/production" as const,
     image: filmSetAsset.url,
-    imageAlt: "Film crew operating a camera on set",
+    imageAlt: "Film crew reviewing a shot on an outdoor location",
   },
   {
     code: "ENV / 03",
