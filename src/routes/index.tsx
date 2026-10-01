@@ -101,7 +101,7 @@ const projects = [
 ];
 
 const details: Record<Exclude<Category, "All">, { heading: string; items: typeof web3 }[]> = {
-  "Full-Stack & AI": [{ heading: "AI, Cloud & Web3 Projects", items: web3 }],
+  "Full-Stack & AI": [{ heading: "Technical Skills", items: web3 }],
   Environmental: [{ heading: "Environmental Monitoring & Compliance", items: environmental }],
   SIA: [{ heading: "Socioeconomic & Social Impact Surveys", items: socioeconomic }],
   "DIT & Systems": [{ heading: "Film Production, Grip & DIT", items: production }],

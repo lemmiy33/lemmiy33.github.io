@@ -38,7 +38,7 @@ export function ExperienceList({ items }: { items: Experience[] }) {
                 {String(i + 1).padStart(2, "0")}
               </span>
               <h2 className="mt-2 font-display text-lg font-semibold tracking-tight">{e.title}</h2>
-              <p className="mt-1 text-xs text-muted-foreground">{e.meta}</p>
+              {e.meta && <p className="mt-1 text-xs text-muted-foreground">{e.meta}</p>}
               {e.scope && (
                 <>
                   <p className="label-mono mt-5">Scope &amp; Delivery</p>

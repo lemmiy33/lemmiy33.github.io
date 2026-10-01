@@ -2,9 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ExperiencePage } from "@/components/ExperiencePage";
 import { web3 } from "@/lib/experience";
 
-const title = "Web3, On-Chain & Security — Alim Nasrudin";
+const title = "Technical Skills — Alim Nasrudin";
 const desc =
-  "Layer-2 tokenomics forensics, multi-chain settlement architecture, and wallet and contract allowance security.";
+  "Technical skills across AI, frontend, backend & cloud, data systems, Web3 and developer tools.";
 
 export const Route = createFileRoute("/projects/web3")({
   head: () => ({
@@ -24,8 +24,8 @@ function Web3Page() {
   return (
     <ExperiencePage
       code="AI / 01"
-      title="Web3, On-Chain & Security"
-      intro="Hands-on work across Layer-2 gaming economies, multi-chain settlements, and wallet security hygiene."
+      title="Technical Skills"
+      intro="AI, full-stack, data operations and Web3 skills."
       items={web3}
     />
   );
