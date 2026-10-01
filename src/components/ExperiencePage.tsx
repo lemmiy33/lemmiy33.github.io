@@ -23,6 +23,14 @@ export function ExperiencePage({
           {title}
         </h1>
         <p className="mt-4 max-w-2xl text-sm text-muted-foreground">{intro}</p>
+        <ExperienceList items={items} />
+      </div>
+    </div>
+  );
+}
+
+export function ExperienceList({ items }: { items: Experience[] }) {
+  return (
         <div className="mt-10 space-y-5">
           {items.map((e, i) => (
             <article key={e.title} className="rounded-lg border border-border bg-card p-6">
@@ -59,7 +67,5 @@ export function ExperiencePage({
             </article>
           ))}
         </div>
-      </div>
-    </div>
   );
 }

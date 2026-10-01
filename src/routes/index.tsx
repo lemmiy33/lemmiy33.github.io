@@ -3,6 +3,8 @@ import { useState } from "react";
 import filmSetAsset from "@/assets/film-crew.jpg.asset.json";
 import limbangMeetingAsset from "@/assets/limbang-meeting.jpg.asset.json";
 import siaSurveyAsset from "@/assets/sia-survey.jpg.asset.json";
+import { ExperienceList } from "@/components/ExperiencePage";
+import { web3, production, environmental, socioeconomic } from "@/lib/experience";
 import codingLaptopAsset from "@/assets/coding-laptop.jpg.asset.json";
 
 export const Route = createFileRoute("/")({
@@ -97,6 +99,15 @@ const projects = [
     imageAlt: "Group photo from a lecture hall session",
   },
 ];
+
+const details: Record<Exclude<Category, "All">, { heading: string; items: typeof web3 }[]> = {
+  "Full-Stack & AI": [{ heading: "AI, Cloud & Web3 Projects", items: web3 }],
+  "Environmental & SIA": [
+    { heading: "Environmental Monitoring & Compliance", items: environmental },
+    { heading: "Socioeconomic & Social Impact Surveys", items: socioeconomic },
+  ],
+  "DIT & Systems": [{ heading: "Film Production, Grip & DIT", items: production }],
+};
 
 const navLinks = [
   { label: "Tech & AI", href: "#projects" },
@@ -224,6 +235,14 @@ function Index() {
               </article>
             ))}
           </div>
+
+          {active !== "All" &&
+            details[active].map((d) => (
+              <div key={d.heading} className="mt-12">
+                <h3 className="font-display text-xl font-semibold tracking-tight">{d.heading}</h3>
+                <ExperienceList items={d.items} />
+              </div>
+            ))}
         </section>
 
         <section id="contact" className="py-16">
