@@ -29,7 +29,7 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const categories = ["All", "Full-Stack & AI", "Environmental & SIA", "DIT & Systems"] as const;
+const categories = ["All", "Full-Stack & AI", "Environmental", "SIA", "DIT & Systems"] as const;
 type Category = (typeof categories)[number];
 
 const projects = [
@@ -66,7 +66,7 @@ const projects = [
   },
   {
     code: "ENV / 03",
-    category: "Environmental & SIA" as Category,
+    category: "Environmental" as Category,
     title: "Environmental Monitoring & Compliance",
     org: "JPS · JBALB · Sri Datai Mining · ",
     lines: [
@@ -84,7 +84,7 @@ const projects = [
   },
   {
     code: "SIA / 04",
-    category: "Environmental & SIA" as Category,
+    category: "SIA" as Category,
     title: "Socioeconomic & Social Impact Surveys",
     org: "LCDA / PELITA · MINCO",
     lines: [
@@ -102,10 +102,8 @@ const projects = [
 
 const details: Record<Exclude<Category, "All">, { heading: string; items: typeof web3 }[]> = {
   "Full-Stack & AI": [{ heading: "AI, Cloud & Web3 Projects", items: web3 }],
-  "Environmental & SIA": [
-    { heading: "Environmental Monitoring & Compliance", items: environmental },
-    { heading: "Socioeconomic & Social Impact Surveys", items: socioeconomic },
-  ],
+  Environmental: [{ heading: "Environmental Monitoring & Compliance", items: environmental }],
+  SIA: [{ heading: "Socioeconomic & Social Impact Surveys", items: socioeconomic }],
   "DIT & Systems": [{ heading: "Film Production, Grip & DIT", items: production }],
 };
 
