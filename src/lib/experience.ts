@@ -1,6 +1,6 @@
 export type Experience = {
   title: string;
-  meta: string;
+  meta?: string;
   scope?: string;
   focus?: string;
   bullets?: string[];
