@@ -6,11 +6,13 @@ export function ExperiencePage({
   title,
   intro,
   items,
+  images,
 }: {
   code: string;
   title: string;
   intro: string;
   items: Experience[];
+  images?: { src: string; alt: string }[];
 }) {
   return (
     <div className="min-h-screen bg-background">
@@ -23,6 +25,19 @@ export function ExperiencePage({
           {title}
         </h1>
         <p className="mt-4 max-w-2xl text-sm text-muted-foreground">{intro}</p>
+        {images && images.length > 0 && (
+          <div className="mt-8 grid gap-4 sm:grid-cols-2">
+            {images.map((img) => (
+              <img
+                key={img.src}
+                src={img.src}
+                alt={img.alt}
+                loading="lazy"
+                className="aspect-[3/4] w-full rounded-lg border border-border object-cover"
+              />
+            ))}
+          </div>
+        )}
         <ExperienceList items={items} />
       </div>
     </div>
