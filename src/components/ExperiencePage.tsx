@@ -16,12 +16,18 @@ export function ExperiencePage({
 }) {
   return (
     <div className="min-h-screen bg-background">
-      <div className="mx-auto w-full max-w-4xl px-6 py-10 sm:px-10">
+      <header className="bg-inverse text-inverse-foreground">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-6 sm:px-10">
+          <Link to="/" className="text-sm font-bold">ALIM NASRUDIN<span className="text-coral">.</span></Link>
+          <Link to="/" hash="contact" className="text-xs hover:text-coral">Get in touch ↗</Link>
+        </div>
+      </header>
+      <div className="mx-auto w-full max-w-5xl px-6 py-10 sm:px-10">
         <Link to="/" hash="projects" className="label-mono hover:text-primary">
           ← Back to projects
         </Link>
         <p className="label-mono mt-10 text-primary/80">{code}</p>
-        <h1 className="mt-3 font-display text-3xl font-semibold tracking-tight sm:text-4xl">
+        <h1 className="mt-3 max-w-3xl font-display text-3xl font-bold sm:text-5xl">
           {title}
         </h1>
         <p className="mt-4 max-w-2xl text-sm text-muted-foreground">{intro}</p>
@@ -46,13 +52,14 @@ export function ExperiencePage({
 
 export function ExperienceList({ items }: { items: Experience[] }) {
   return (
-        <div className="mt-10 space-y-5">
+        <div className="mt-10 border-t border-border">
           {items.map((e, i) => (
-            <article key={e.title} className="rounded-lg border border-border bg-card p-6">
-              <span className="font-mono text-xs text-primary/70">
+            <article key={e.title} className="grid gap-4 border-b border-border py-8 sm:grid-cols-[48px_minmax(0,1fr)]">
+              <span className="font-mono text-sm text-coral">
                 {String(i + 1).padStart(2, "0")}
               </span>
-              <h2 className="mt-2 font-display text-lg font-semibold tracking-tight">{e.title}</h2>
+              <div className="min-w-0">
+              <h2 className="font-display text-xl font-bold">{e.title}</h2>
               {e.meta && <p className="mt-1 text-xs text-muted-foreground">{e.meta}</p>}
               {e.scope && (
                 <>
@@ -79,6 +86,7 @@ export function ExperienceList({ items }: { items: Experience[] }) {
                   <p className="mt-1 text-sm text-muted-foreground">{e.credits}</p>
                 </>
               )}
+              </div>
             </article>
           ))}
         </div>

@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Keep portfolio colors and accent gradients in global semantic tokens and interactive styles in Button variants so the home and shared experience pages stay visually consistent.
