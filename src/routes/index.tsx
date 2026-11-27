@@ -137,7 +137,7 @@ function Index() {
 
         <section className="border-b border-border py-16 sm:py-24">
           <p className="label-mono !text-2xl sm:!text-3xl">Hi, I&apos;m Alim Nasrudin</p>
-          <h1 className="mt-6 font-display text-4xl font-bold leading-[1.05] tracking-tight text-foreground sm:text-6xl">
+          <h1 className="mt-6 font-display text-4xl font-bold leading-[1.05] tracking-tight text-heading sm:text-6xl">
             AI &amp; Full-Stack Trainee
           </h1>
           <p className="mt-6 max-w-xl text-sm text-muted-foreground">
