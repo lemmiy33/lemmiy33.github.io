@@ -1,26 +1,17 @@
-# My Lovable Portfolio
+# Alim Nasrudin — Portfolio
 
-I want this layout as my web portfolio
-
-This project was built with [Lovable](https://lovable.dev).
-
-**Live app**: https://alimnasrudin.lovable.app
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/23d6f8eb-88dd-4d37-bfb2-471287cde9fc).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+Personal portfolio of Alim Nasrudin, built with React, Vite, Tailwind CSS, and TanStack Router and deployed via GitHub Actions to GitHub Pages (`https://lemmiy33.github.io`).
 
 ## Development
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+```sh
+npm install
+npm run dev
+```
+
+## Build
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+npm run build
+npm run preview
 ```

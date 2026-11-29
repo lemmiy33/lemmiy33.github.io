@@ -2,12 +2,12 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { ArrowUpRight, ArrowDown, Asterisk, Github, Linkedin, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import filmSetAsset from "@/assets/film-crew.jpg.asset.json";
-import limbangMeetingAsset from "@/assets/limbang-meeting.jpg.asset.json";
-import siaSurveyAsset from "@/assets/sia-survey.jpg.asset.json";
+import filmCrewImg from "@/assets/film-crew.jpg";
+import limbangMeetingImg from "@/assets/limbang-meeting.jpg";
+import siaSurveyImg from "@/assets/sia-survey.jpg";
 import { ExperienceList } from "@/components/ExperiencePage";
 import { web3, production, environmental, socioeconomic } from "@/lib/experience";
-import codingLaptopAsset from "@/assets/coding-laptop.jpg.asset.json";
+import codingLaptopImg from "@/assets/coding-laptop.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -48,7 +48,7 @@ const projects = [
     ],
     tags: ["#NextJS", "#MongoDB", "\n"],
     href: "/projects/web3" as const,
-    image: codingLaptopAsset.url,
+    image: codingLaptopImg,
     imageAlt: "Laptop showing JavaScript code in a code editor",
   },
   {
@@ -63,7 +63,7 @@ const projects = [
     ],
     tags: ["#Grip", "#DIT", "#DataIntegrity", "#Broadcast"],
     href: "/projects/production" as const,
-    image: filmSetAsset.url,
+    image: filmCrewImg,
     imageAlt: "Film crew reviewing a shot on an outdoor location",
   },
   {
@@ -81,7 +81,7 @@ const projects = [
     ],
     tags: ["#EMP", "#EMR", "#Hydrology", "#Compliance"],
     href: "/projects/environmental" as const,
-    image: limbangMeetingAsset.url,
+    image: limbangMeetingImg,
     imageAlt: "Project briefing at Pejabat Residen Bahagian Limbang",
   },
   {
@@ -97,7 +97,7 @@ const projects = [
     ],
     tags: ["#SIA", "#SES", "#Resettlement", "#Survey"],
     href: "/projects/socioeconomic" as const,
-    image: siaSurveyAsset.url,
+    image: siaSurveyImg,
     imageAlt: "Group photo from a lecture hall session",
   },
 ];
