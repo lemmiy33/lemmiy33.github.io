@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Workflow &amp; Process — Alim Nasrudin | Engineering &amp; Field Operations</title>
+  <meta name="description" content="How Alim Nasrudin delivers applied AI applications, real-time telemetry systems, checksum-verified data pipelines, and Sarawak environmental &amp; SIA compliance operations.">
+  <meta property="og:title" content="Workflow &amp; Process — Alim Nasrudin">
+  <meta property="og:description" content="Six-phase engineering and field-compliance methodology built on data integrity, applied ML/full-stack delivery, and cross-functional discipline.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Cormorant:wght@500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=Newsreader:opsz,wght@6..72,300;6..72,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink-black-1: #121212;
+      --hair-dark: #2B2B2B;
+      --paper-white: #F5F5F3;
+      --cells-bg: #FAFAF8;
+      --lime-accent: #C8DE5B;
+      --index-grey: #D4D4D2;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+      --font-archivo: 'Archivo', 'Roboto Condensed', sans-serif;
+      --font-italic-serif: 'Instrument Serif', Georgia, serif;
+      --font-editorial-serif: 'Newsreader', Georgia, serif;
+      --font-wordmark: 'Cormorant', Georgia, serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; background: #000000; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: #000000;
+      color: var(--paper-white);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    a { color: inherit; }
+    button, input { font-family: inherit; }
+    a:focus-visible, button:focus-visible, input:focus-visible {
+      outline: 2px solid var(--lime-accent);
+      outline-offset: 2px;
+    }
+
+    .wrap { max-width: 1400px; margin: 0 auto; padding: 0 24px; }
+
+    /* Header */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 20px;
+      height: 52px;
+      background: rgba(12, 12, 12, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--hair-dark);
+    }
+
+    .site-brand {
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #D4D4D4;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .site-brand:hover { color: #FFFFFF; }
+    .top-actions { display: flex; align-items: center; gap: 10px; }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      height: 30px;
+      padding: 0 12px;
+      background: transparent;
+      border: 1px solid #3A3A3A;
+      color: #EDEDED;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .nav-btn:hover { background: #EDEDED; color: #0A0A0A; border-color: #EDEDED; }
+
+    /* Nav Dialog */
+    dialog.nav-dialog {
+      width: min(560px, calc(100vw - 32px));
+      padding: 0;
+      border: 1px solid #333333;
+      background: #0F0F0F;
+      color: #F5F5F3;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.72);
+    }
+    dialog.nav-dialog::backdrop { background: rgba(0, 0, 0, 0.76); backdrop-filter: blur(6px); }
+    .nav-dialog-head {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 18px 22px; border-bottom: 1px solid #262626;
+      font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #A0A0A0;
+    }
+    .nav-close-btn {
+      background: transparent; border: 1px solid #3A3A3A; color: #F5F5F3;
+      padding: 5px 10px; font-size: 12px; cursor: pointer;
+    }
+    .nav-close-btn:hover { background: #F5F5F3; color: #0A0A0A; }
+    .nav-list { list-style: none; margin: 0; padding: 8px 0; }
+    .nav-list li { border-bottom: 1px solid #1E1E1E; }
+    .nav-list li:last-child { border-bottom: 0; }
+    .nav-list a {
+      display: flex; justify-content: space-between; align-items: baseline;
+      padding: 15px 22px; text-decoration: none; color: #F5F5F3;
+      transition: background 140ms ease, padding-left 140ms ease;
+    }
+    .nav-list a:hover { background: #1A1A1A; padding-left: 28px; }
+    .nav-list .nav-title {
+      font-family: var(--font-archivo); font-variation-settings: "wdth" 82, "wght" 500; font-size: 20px;
+    }
+    .nav-list .nav-meta { font-size: 12px; color: #8C8C8C; letter-spacing: 0.04em; text-transform: uppercase; }
+    .nav-dialog-foot {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 16px 22px; background: #141414; border-top: 1px solid #262626;
+      font-size: 12px; color: #9E9E9E;
+    }
+    .nav-cta {
+      display: inline-flex; align-items: center; padding: 9px 15px;
+      background: var(--lime-accent); color: #111111; text-decoration: none;
+      font-weight: 600; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase;
+    }
+
+    /* Hero & Thesis */
+    .practice-hero {
+      background: var(--ink-black-1);
+      padding: 56px 0 56px;
+      border-bottom: 1px solid var(--hair-dark);
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--lime-accent);
+      margin: 0 0 14px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 36px;
+      align-items: center;
+    }
+
+    .hero-title {
+      margin: 0 0 18px;
+      font-family: var(--font-archivo);
+      font-variation-settings: "wdth" 76, "wght" 500;
+      font-size: clamp(38px, 5vw, 68px);
+      line-height: 0.98;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-title .italic-serif {
+      font-family: var(--font-italic-serif);
+      font-style: italic;
+      font-weight: 400;
+      color: var(--lime-accent);
+    }
+
+    .hero-thesis {
+      margin: 0 0 22px;
+      font-family: var(--font-editorial-serif);
+      font-size: clamp(19px, 1.55vw, 22px);
+      line-height: 1.5;
+      color: #E2E2DE;
+    }
+
+    .hero-sub {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: #A9A9A4;
+    }
+
+    .hero-plate-card {
+      background: #0B0B0B;
+      border: 1px solid #2A2A2A;
+      padding: 14px;
+    }
+
+    .hero-plate-card img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      display: block;
+      background: #141414;
+    }
+
+    .hero-plate-caption {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 10px;
+      font-size: 11.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #9A9A96;
+    }
+
+    /* 2x2 Capability Matrix */
+    .capabilities-sec {
+      background: var(--cells-bg);
+      color: #111111;
+      padding: 60px 0;
+      border-bottom: 1px solid #DCDCD6;
+    }
+
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 28px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #D4D4CE;
+    }
+
+    .sec-title {
+      margin: 0;
+      font-family: var(--font-archivo);
+      font-variation-settings: "wdth" 78, "wght" 500;
+      font-size: clamp(28px, 3.2vw, 42px);
+      line-height: 1.05;
+    }
+
+    .cap-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .cap-card {
+      background: #FFFFFF;
+      border: 1px solid #DCDCD6;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cap-num {
+      font-size: 11.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #5D6D19;
+      font-weight: 600;
+    }
+
+    .cap-name {
+      margin: 0;
+      font-family: var(--font-archivo);
+      font-variation-settings: "wdth" 82, "wght" 600;
+      font-size: 23px;
+      color: #111111;
+    }
+
+    .cap-desc {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: #4D4D49;
+    }
+
+    .cap-list {
+      margin: 6px 0 0;
+      padding-top: 12px;
+      border-top: 1px solid #EAEAE4;
+      list-style: none;
+      padding-left: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .cap-list li {
+      font-size: 12px;
+      background: #F4F4F0;
+      border: 1px solid #DEDED8;
+      padding: 4px 9px;
+      color: #2B2B28;
+    }
+
+    /* Interactive 6-Phase Methodology */
+    .methodology-sec {
+      background: #121212;
+      color: #F5F5F3;
+      padding: 64px 0 72px;
+      border-bottom: 1px solid var(--hair-dark);
+    }
+
+    .track-toggle {
+      display: inline-flex;
+      border: 1px solid #3A3A3A;
+      background: #0A0A0A;
+    }
+
+    .track-btn {
+      padding: 10px 16px;
+      background: transparent;
+      border: 0;
+      color: #B4B4AE;
+      font-size: 12px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .track-btn.is-active {
+      background: var(--lime-accent);
+      color: #111111;
+      font-weight: 600;
+    }
+
+    .phases-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 28px;
+    }
+
+    .phase-card {
+      background: #181818;
+      border: 1px solid #2C2C2C;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .phase-media {
+      aspect-ratio: 16 / 9;
+      background: #0C0C0C;
+      overflow: hidden;
+      border-bottom: 1px solid #262626;
+    }
+
+    .phase-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .phase-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .phase-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--lime-accent);
+    }
+
+    .phase-title {
+      margin: 0;
+      font-family: var(--font-archivo);
+      font-variation-settings: "wdth" 82, "wght" 600;
+      font-size: 20px;
+      color: #F5F5F3;
+    }
+
+    .phase-desc {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: #BDBDB7;
+    }
+
+    .phase-gate {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid #2A2A2A;
+      font-size: 12px;
+      color: #DCDCD6;
+    }
+
+    /* CTA Band */
+    .cta-band {
+      background: linear-gradient(180deg, #C8DE5B 0%, #DCE2A6 100%);
+      color: #111111;
+      padding: 48px 0;
+    }
+
+    .cta-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .cta-text {
+      margin: 0;
+      font-family: var(--font-archivo);
+      font-variation-settings: "wdth" 80, "wght" 500;
+      font-size: clamp(22px, 2.5vw, 32px);
+      line-height: 1.2;
+      max-width: 44ch;
+    }
+
+    .cta-btn-dark {
+      display: inline-flex;
+      align-items: center;
+      padding: 13px 22px;
+      background: #111111;
+      color: #F5F5F3;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .cta-btn-dark:hover { background: #262626; }
+
+    /* Shared Footer */
+    .site-footer {
+      background: var(--index-grey);
+      color: #161616;
+      padding: 56px 0 28px;
+      border-top: 1px solid #B8B8B4;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(260px, 1.4fr);
+      gap: 28px;
+      padding-bottom: 42px;
+      border-bottom: 1px solid #3C3C3C;
+    }
+    .footer-col-title {
+      font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: #4D4D4A; margin: 0 0 12px;
+    }
+    .footer-links {
+      list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 14px;
+    }
+    .footer-links a, .footer-links button {
+      background: none; border: 0; padding: 0; text-align: left; text-decoration: none; color: #161616; cursor: pointer; font-size: 14px;
+    }
+    .footer-links a:hover, .footer-links button:hover { text-decoration: underline; }
+    .footer-form-row { display: flex; gap: 8px; margin-top: 10px; }
+    .footer-input {
+      flex: 1; min-width: 0; height: 38px; padding: 0 12px; border: 1px solid #3C3C3C; background: #F4F4F0; color: #111111; font-size: 13.5px;
+    }
+    .footer-submit {
+      height: 38px; padding: 0 16px; background: #141414; color: #F5F5F3; border: 1px solid #141414;
+      font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer;
+    }
+    .footer-status { min-height: 18px; margin: 8px 0 0; font-size: 12.5px; color: #2A2A27; }
+    .footer-bottom-meta {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+      padding: 16px 0 8px; font-size: 12px; color: #3E3E3B;
+    }
+    .footer-wordmark {
+      margin: 8px 0 0; font-family: var(--font-wordmark); font-size: clamp(42px, 13.8vw, 205px);
+      line-height: 0.84; font-weight: 500; letter-spacing: -0.025em; color: #111111; text-align: center; user-select: none;
+    }
+
+    @media (max-width: 1024px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .phases-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 680px) {
+      .cap-grid, .phases-grid, .footer-grid { grid-template-columns: 1fr; }
+      .site-brand { font-size: 11px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top-bar">
+    <a href="./index.html" class="site-brand">Alim Nasrudin · Kuching, Sarawak</a>
+    <div class="top-actions">
+      <a href="./about.html" class="nav-btn">About</a>
+      <button type="button" class="nav-btn nav-menu-btn" id="open-nav-btn" aria-haspopup="dialog">Menu</button>
+    </div>
+  </header>
+
+  <dialog class="nav-dialog" id="site-nav-dialog" aria-label="Site navigation">
+    <div class="nav-dialog-head">
+      <span>Alim Nasrudin · Portfolio Index</span>
+      <button type="button" class="nav-close-btn" id="close-nav-btn">Close</button>
+    </div>
+    <ul class="nav-list">
+      <li><a href="./index.html"><span class="nav-title">01. Home</span><span class="nav-meta">Overview</span></a></li>
+      <li><a href="./work.html"><span class="nav-title">02. Selected Work</span><span class="nav-meta">7 Projects</span></a></li>
+      <li><a href="./materials.html"><span class="nav-title">03. Stack &amp; Systems</span><span class="nav-meta">Tech &amp; Integrity</span></a></li>
+      <li><a href="./practice.html"><span class="nav-title">04. Workflow &amp; Process</span><span class="nav-meta">Engineering &amp; Field</span></a></li>
+      <li><a href="./about.html"><span class="nav-title">05. About &amp; Credentials</span><span class="nav-meta">Profile &amp; Safety</span></a></li>
+      <li><a href="./inquiries.html"><span class="nav-title">06. Contact</span><span class="nav-meta">Kuching / Remote</span></a></li>
+    </ul>
+    <div class="nav-dialog-foot">
+      <span>Kuching, Sarawak, Malaysia · MYT (UTC+8)</span>
+      <a href="./inquiries.html" class="nav-cta">Get in Touch</a>
+    </div>
+  </dialog>
+
+  <main>
+    <section class="practice-hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">04 · Workflow &amp; Process</p>
+          <h1 class="hero-title">Verification-first <span class="italic-serif">execution</span></h1>
+          <p class="hero-thesis">
+            Whether training a 48-hour excavator failure model, guarding a live MT5 trading account, verifying terabytes of on-set camera media, or documenting a Sarawak coastal baseline, every workflow is built around observable checks and human-verified sign-offs.
+          </p>
+          <p class="hero-sub">
+            Three guiding principles anchor every delivery: Data Integrity &amp; Verification, Applied Engineering around real operational workflows, and Field &amp; Cross-Functional Discipline forged across consultancies, broadcast production, and international culinary exchange.
+          </p>
+        </div>
+
+        <figure class="hero-plate-card" style="margin:0;">
+          <img src="./src/assets/images/repair_architecture_plate.svg" alt="repAIr end-to-end ML, RAG, MQTT telemetry, and supervisor approval architecture" referrerpolicy="no-referrer">
+          <figcaption class="hero-plate-caption">
+            <span>System Blueprint · repAIr</span>
+            <span>Telemetry → ML → SHAP → Approval</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="capabilities-sec" aria-label="Core capability matrix">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow" style="color:#5B6A1A;margin-bottom:6px;">Core Capabilities</p>
+            <h2 class="sec-title">Four Operational Tracks</h2>
+          </div>
+          <span style="font-size:13px;color:#5A5A56;">Python · TypeScript · Cloud · Field Compliance</span>
+        </div>
+
+        <div class="cap-grid">
+          <article class="cap-card">
+            <span class="cap-num">Track 01</span>
+            <h3 class="cap-name">Applied ML &amp; RAG Engineering</h3>
+            <p class="cap-desc">End-to-end predictive pipelines with strict data-leakage guards, explainability layers, document-grounded retrieval with page citations, and supervisor approval gates before critical actions execute.</p>
+            <ul class="cap-list">
+              <li>LightGBM &amp; 1D-CNN</li>
+              <li>SHAP Explanations</li>
+              <li>LangGraph + Gemini</li>
+              <li>Chroma + fastembed</li>
+            </ul>
+          </article>
+
+          <article class="cap-card">
+            <span class="cap-num">Track 02</span>
+            <h3 class="cap-name">Full-Stack &amp; Real-Time Telemetry</h3>
+            <p class="cap-desc">Responsive React + TypeScript operator dashboards paired with FastAPI or Express servers streaming live SSE, WebSockets, MQTT sensor frames, and embedded xterm.js terminals.</p>
+            <ul class="cap-list">
+              <li>FastAPI &amp; Express</li>
+              <li>React 18 + TS</li>
+              <li>SSE &amp; WebSockets</li>
+              <li>Playwright E2E</li>
+            </ul>
+          </article>
+
+          <article class="cap-card">
+            <span class="cap-num">Track 03</span>
+            <h3 class="cap-name">Data Integrity &amp; Checksum Pipelines</h3>
+            <p class="cap-desc">Zero-loss media and dataset ingestion enforcing MD5/xxHash checksum validation, redundant RAID/NAS/Cold storage, MongoDB Atlas vector indexing, atomic locks, and automatic secret redaction.</p>
+            <ul class="cap-list">
+              <li>MD5 / xxHash</li>
+              <li>RAID / NAS / Cold</li>
+              <li>MongoDB Atlas</li>
+              <li>Web3 Audit Hygiene</li>
+            </ul>
+          </article>
+
+          <article class="cap-card">
+            <span class="cap-num">Track 04</span>
+            <h3 class="cap-name">Environmental &amp; Field Compliance</h3>
+            <p class="cap-desc">Structured site audits, hydrology/runoff inspections, coastal baseline documentation, socioeconomic household enumerations, and zero-incident broadcast logistics across Sarawak and Malaysia.</p>
+            <ul class="cap-list">
+              <li>ISMP · EMP · EMR</li>
+              <li>SIA &amp; Census</li>
+              <li>BOSIET &amp; SITI</li>
+              <li>On-Set DIT &amp; Grip</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="methodology-sec" aria-label="Interactive six-phase methodology">
+      <div class="wrap">
+        <div class="sec-head" style="border-color:#2D2D2D;">
+          <div>
+            <p class="eyebrow" style="margin-bottom:6px;">Six-Phase Delivery</p>
+            <h2 class="sec-title" style="color:#F5F5F3;">Interactive Process Playbook</h2>
+          </div>
+          <div class="track-toggle" role="tablist" aria-label="Process track selector">
+            <button type="button" class="track-btn is-active" role="tab" aria-selected="true" data-track="software">Full-Stack &amp; AI Build (4–8 Wks)</button>
+            <button type="button" class="track-btn" role="tab" aria-selected="false" data-track="field">Field Audit &amp; SIA Cycle (2–12 Wks)</button>
+          </div>
+        </div>
+
+        <div class="phases-grid" id="phases-grid"></div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="wrap cta-inner">
+        <p class="cta-text">Open to Junior Full-Stack, AI/Cloud Systems, and Technical Field Operations roles in Kuching, remote, or across Malaysia.</p>
+        <a href="./inquiries.html" class="cta-btn-dark">Start a Conversation →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <h3 class="footer-col-title">Work</h3>
+          <ul class="footer-links">
+            <li><a href="./work.html">Selected Work (7)</a></li>
+            <li><a href="./case-study.html?project=repair">repAIr Capstone</a></li>
+            <li><a href="./materials.html">Stack &amp; Systems</a></li>
+            <li><a href="./practice.html">Workflow &amp; Process</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-col-title">Profile</h3>
+          <ul class="footer-links">
+            <li><a href="./about.html">About Alim</a></li>
+            <li><a href="./about.html#credentials">Education &amp; Credentials</a></li>
+            <li><a href="./index.html">Home</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-col-title">Connect</h3>
+          <ul class="footer-links">
+            <li><a href="./inquiries.html">Contact Form</a></li>
+            <li><button type="button" id="copy-email-btn">Copy Email (lemmiy95@gmail.com)</button></li>
+            <li><button type="button" id="copy-phone-btn">Copy Phone (+60 11-2131 4121)</button></li>
+            <li><a href="#top" id="back-to-top-link">Back to Top ↑</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-col-title">Request Full CV &amp; Repo Index</h3>
+          <p style="margin:0;font-size:13.5px;line-height:1.5;color:#2E2E2B;">Enter your email for Alim Nasrudin’s CV PDF, GitHub walkthroughs, and availability in Kuching or remote roles.</p>
+          <form id="footer-cv-form" novalidate>
+            <div class="footer-form-row">
+              <label for="footer-email" style="position:absolute;width:1px;height:1px;overflow:hidden;">Email address</label>
+              <input id="footer-email" type="email" class="footer-input" placeholder="you@company.com" autocomplete="email" required>
+              <button type="submit" class="footer-submit">Request</button>
+            </div>
+            <p class="footer-status" id="footer-status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom-meta">
+        <span>Md ’Alim Akmal bin Md Nasrudin · Kuching, Sarawak, Malaysia</span>
+        <span style="display:flex;gap:16px;">
+          <a href="https://linkedin.com/in/lemmiy" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://github.com/lemmiy33" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </span>
+      </div>
+
+      <p class="footer-wordmark" aria-hidden="true">NASRUDIN</p>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { PORTFOLIO_ASSETS, isValidEmail } from './src/portfolio-logic.ts';
+
+    const TRACKS = {
+      software: [
+        {
+          num: 'Phase 01',
+          time: 'Week 1',
+          title: 'Scope & Data Contract',
+          desc: 'Map real operator workflows, define PostgreSQL / MongoDB schemas, establish secret-redaction rules, and specify fallback behavior.',
+          gate: 'Gate: Verified schema & acceptance checklist',
+          img: PORTFOLIO_ASSETS.repairPlate,
+        },
+        {
+          num: 'Phase 02',
+          time: 'Week 2',
+          title: 'Ingestion & Telemetry',
+          desc: 'Wire MQTT/ESP32 streams, SSE hooks, WebSocket bridges, or local simulator fallbacks so development stays deterministic offline.',
+          gate: 'Gate: Reproducible telemetry playback',
+          img: PORTFOLIO_ASSETS.excavator,
+        },
+        {
+          num: 'Phase 03',
+          time: 'Weeks 3–4',
+          title: 'Model & RAG Pipeline',
+          desc: 'Train LightGBM / 1D-CNN models with temporal leakage guards, attach SHAP explanations, and index technical manuals in Chroma.',
+          gate: 'Gate: PR-AUC benchmark & page-cited RAG',
+          img: PORTFOLIO_ASSETS.cloudRack,
+        },
+        {
+          num: 'Phase 04',
+          time: 'Weeks 4–5',
+          title: 'Operator UI & Controls',
+          desc: 'Build React 18 + TypeScript views, Lightweight Charts, embedded xterm.js terminals, and human-in-the-loop supervisor approval gates.',
+          gate: 'Gate: Zero console errors & responsive layout',
+          img: PORTFOLIO_ASSETS.missionControl,
+        },
+        {
+          num: 'Phase 05',
+          time: 'Weeks 6–7',
+          title: 'Automated Verification',
+          desc: 'Run Playwright E2E, concurrency lock checks, secret-redaction tests, and risk-lockout simulations across edge failure cases.',
+          gate: 'Gate: Green test suite & atomic state locks',
+          img: PORTFOLIO_ASSETS.propguardPlate,
+        },
+        {
+          num: 'Phase 06',
+          time: 'Week 8',
+          title: 'Deployment & Runbook',
+          desc: 'Package FastAPI/Express services, verify cloud cluster backups, and deliver clear operator documentation and walkthrough demos.',
+          gate: 'Gate: Production sign-off & handover',
+          img: PORTFOLIO_ASSETS.credentialsPlate,
+        },
+      ],
+      field: [
+        {
+          num: 'Phase 01',
+          time: 'Pre-Mobilization',
+          title: 'HSE Briefing & Logistics',
+          desc: 'Confirm NIOSH SITI / BOSIET safety compliance, equipment manifests, call sheets, and Class D vehicle routing across Sarawak.',
+          gate: 'Gate: Safety & gear readiness checklist',
+          img: PORTFOLIO_ASSETS.credentialsPlate,
+        },
+        {
+          num: 'Phase 02',
+          time: 'Site Entry',
+          title: 'Baseline & Reconnaissance',
+          desc: 'Document coastal transects (ISMP Sarikei–Limbang), dam/mining catchments, or urban SIA study boundaries with geotagged stills.',
+          gate: 'Gate: Verified site coordinate log',
+          img: PORTFOLIO_ASSETS.coastalSurvey,
+        },
+        {
+          num: 'Phase 03',
+          time: 'Field Execution',
+          title: 'Sampling, Surveys & Ops',
+          desc: 'Conduct EMP/EMR compliance audits, hydrology runoff checks, household SIA interviews, or on-set camera/grip rigging and DIT logging.',
+          gate: 'Gate: Complete daily field sheets',
+          img: PORTFOLIO_ASSETS.sibuSurvey,
+        },
+        {
+          num: 'Phase 04',
+          time: 'Daily Offload',
+          title: 'Checksum & Redundancy',
+          desc: 'Ingest field media and survey records with MD5/xxHash checksum validation across redundant RAID, NAS, and cold archive drives.',
+          gate: 'Gate: 100% checksum match across copies',
+          img: PORTFOLIO_ASSETS.cloudRack,
+        },
+        {
+          num: 'Phase 05',
+          time: 'QA / Audit',
+          title: 'Stakeholder & Data Audit',
+          desc: 'Cross-validate census questionnaires, clip metadata, and environmental readings to eliminate gaps or transcription drift.',
+          gate: 'Gate: Zero unresolved anomalies',
+          img: PORTFOLIO_ASSETS.filmDit,
+        },
+        {
+          num: 'Phase 06',
+          time: 'Handover',
+          title: 'Compliance Reporting',
+          desc: 'Deliver structured technical compliance reports, indexed photo archives, and decision-ready datasets for JPS, LCDA/PELITA, or clients.',
+          gate: 'Gate: Signed archival submission',
+          img: PORTFOLIO_ASSETS.repairPlate,
+        },
+      ],
+    };
+
+    const gridEl = document.getElementById('phases-grid');
+    function renderTrack(trackKey) {
+      gridEl.innerHTML = '';
+      TRACKS[trackKey].forEach((phase) => {
+        const card = document.createElement('article');
+        card.className = 'phase-card';
+        card.innerHTML = `
+          <div class="phase-media">
+            <img src="${phase.img}" alt="${phase.title}" referrerpolicy="no-referrer">
+          </div>
+          <div class="phase-body">
+            <div class="phase-top">
+              <span>${phase.num}</span>
+              <span>${phase.time}</span>
+            </div>
+            <h3 class="phase-title">${phase.title}</h3>
+            <p class="phase-desc">${phase.desc}</p>
+            <div class="phase-gate">${phase.gate}</div>
+          </div>
+        `;
+        gridEl.appendChild(card);
+      });
+    }
+
+    renderTrack('software');
+
+    document.querySelectorAll('.track-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.track-btn').forEach((b) => {
+          b.classList.remove('is-active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('is-active');
+        btn.setAttribute('aria-selected', 'true');
+        renderTrack(btn.dataset.track || 'software');
+      });
+    });
+
+    // Nav dialog
+    const navDialog = document.getElementById('site-nav-dialog');
+    document.getElementById('open-nav-btn')?.addEventListener('click', () => navDialog.showModal());
+    document.getElementById('close-nav-btn')?.addEventListener('click', () => navDialog.close());
+    navDialog.addEventListener('click', (e) => {
+      if (e.target === navDialog) navDialog.close();
+    });
+
+    // Footer actions
+    const statusEl = document.getElementById('footer-status');
+    document.getElementById('copy-email-btn')?.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText('lemmiy95@gmail.com');
+        statusEl.textContent = 'Copied lemmiy95@gmail.com to clipboard.';
+      } catch {
+        statusEl.textContent = 'Email: lemmiy95@gmail.com';
+      }
+    });
+    document.getElementById('copy-phone-btn')?.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText('+60 11-2131 4121');
+        statusEl.textContent = 'Copied +60 11-2131 4121 to clipboard.';
+      } catch {
+        statusEl.textContent = 'Phone: +60 11-2131 4121';
+      }
+    });
+    document.getElementById('back-to-top-link')?.addEventListener('click', (e) => {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    document.getElementById('footer-cv-form')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('footer-email');
+      const email = input.value.trim();
+      if (!isValidEmail(email)) {
+        statusEl.textContent = 'Please enter a valid email address.';
+        return;
+      }
+      statusEl.textContent = `CV & portfolio index request logged for ${email}.`;
+      input.value = '';
+    });
+  </script>
+</body>
+</html>

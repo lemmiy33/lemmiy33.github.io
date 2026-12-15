@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" fill="none">
+  <rect width="1600" height="1000" fill="#0D0D0D"/>
+  <!-- Blueprint frame -->
+  <rect x="72" y="72" width="1456" height="856" stroke="#262626" stroke-width="1"/>
+  <text x="116" y="132" fill="#9A9A9A" font-family="Inter, sans-serif" font-size="15" letter-spacing="3" font-weight="500">REPAIR · 48-HOUR HYDRAULIC FAILURE-PREDICTION ARCHITECTURE</text>
+  <text x="1484" y="132" fill="#C8DE5B" font-family="Inter, sans-serif" font-size="15" letter-spacing="2" text-anchor="end" font-weight="500">LIGHTGBM 0.951 PR-AUC</text>
+  <line x1="116" y1="156" x2="1484" y2="156" stroke="#2A2A2A" stroke-width="1"/>
+
+  <!-- Stage 1: Telemetry -->
+  <rect x="116" y="240" width="280" height="220" fill="#141414" stroke="#363636" stroke-width="1.2"/>
+  <text x="142" y="282" fill="#9A9A9A" font-family="Inter, sans-serif" font-size="12" letter-spacing="2">01 · EDGE TELEMETRY</text>
+  <text x="142" y="324" fill="#F5F5F3" font-family="Georgia, serif" font-size="26">ESP32 &amp; MQTT</text>
+  <text x="142" y="366" fill="#BDBDBD" font-family="Inter, sans-serif" font-size="14">Hydraulic pressure, oil temp,</text>
+  <text x="142" y="390" fill="#BDBDBD" font-family="Inter, sans-serif" font-size="14">cycle loads via Wokwi &amp; ESP32</text>
+  <line x1="142" y1="422" x2="368" y2="422" stroke="#262626"/>
+  <text x="142" y="445" fill="#A6BBEC" font-family="Inter, sans-serif" font-size="12" letter-spacing="1.5">POSTGRESQL + FASTAPI</text>
+
+  <!-- Connector 1->2 -->
+  <line x1="396" y1="350" x2="470" y2="350" stroke="#7A7A7A" stroke-width="1.5"/>
+  <polygon points="470,350 458,343 458,357" fill="#7A7A7A"/>
+
+  <!-- Stage 2: Predictive ML + DL -->
+  <rect x="476" y="240" width="320" height="220" fill="#141414" stroke="#C8DE5B" stroke-width="1.4"/>
+  <text x="502" y="282" fill="#C8DE5B" font-family="Inter, sans-serif" font-size="12" letter-spacing="2">02 · ML &amp; CYCLE DIAGNOSTICS</text>
+  <text x="502" y="324" fill="#FFFFFF" font-family="Georgia, serif" font-size="26">LightGBM + 1D-CNN</text>
+  <text x="502" y="366" fill="#CFCFCC" font-family="Inter, sans-serif" font-size="14">48-hour failure risk scoring</text>
+  <text x="502" y="390" fill="#CFCFCC" font-family="Inter, sans-serif" font-size="14">Hydraulic cycle checks + SHAP</text>
+  <line x1="502" y1="422" x2="770" y2="422" stroke="#2E2E2E"/>
+  <text x="502" y="445" fill="#C8DE5B" font-family="Inter, sans-serif" font-size="12" letter-spacing="1.5">0.951 PR-AUC · LEAKAGE GUARDED</text>
+
+  <!-- Connector 2->3 -->
+  <line x1="796" y1="350" x2="870" y2="350" stroke="#7A7A7A" stroke-width="1.5"/>
+  <polygon points="870,350 858,343 858,357" fill="#7A7A7A"/>
+
+  <!-- Stage 3: RAG & Agent -->
+  <rect x="876" y="240" width="280" height="220" fill="#141414" stroke="#363636" stroke-width="1.2"/>
+  <text x="902" y="282" fill="#9A9A9A" font-family="Inter, sans-serif" font-size="12" letter-spacing="2">03 · RAG &amp; AGENT</text>
+  <text x="902" y="324" fill="#F5F5F3" font-family="Georgia, serif" font-size="26">LangGraph + RAG</text>
+  <text x="902" y="366" fill="#BDBDBD" font-family="Inter, sans-serif" font-size="14">Chroma + fastembed manual</text>
+  <text x="902" y="390" fill="#BDBDBD" font-family="Inter, sans-serif" font-size="14">search with exact page citations</text>
+  <line x1="902" y1="422" x2="1130" y2="422" stroke="#262626"/>
+  <text x="902" y="445" fill="#A6BBEC" font-family="Inter, sans-serif" font-size="12" letter-spacing="1.5">GEMINI WORK-ORDER DRAFTS</text>
+
+  <!-- Connector 3->4 -->
+  <line x1="1156" y1="350" x2="1222" y2="350" stroke="#7A7A7A" stroke-width="1.5"/>
+  <polygon points="1222,350 1210,343 1210,357" fill="#7A7A7A"/>
+
+  <!-- Stage 4: Human Gate -->
+  <rect x="1228" y="240" width="256" height="220" fill="#141414" stroke="#F5F5F3" stroke-width="1.2"/>
+  <text x="1254" y="282" fill="#F5F5F3" font-family="Inter, sans-serif" font-size="12" letter-spacing="2">04 · APPROVAL GATE</text>
+  <text x="1254" y="324" fill="#FFFFFF" font-family="Georgia, serif" font-size="26">Human-in-Loop</text>
+  <text x="1254" y="366" fill="#CFCFCC" font-family="Inter, sans-serif" font-size="14">Supervisor review before</text>
+  <text x="1254" y="390" fill="#CFCFCC" font-family="Inter, sans-serif" font-size="14">dispatching field mechanics</text>
+  <line x1="1254" y1="422" x2="1458" y2="422" stroke="#2E2E2E"/>
+  <text x="1254" y="445" fill="#F5F5F3" font-family="Inter, sans-serif" font-size="12" letter-spacing="1.5">REACT DIAGNOSTIC CONSOLE</text>
+
+  <!-- Lower SHAP Feature Importance Visualization -->
+  <rect x="116" y="536" width="1368" height="312" fill="#111111" stroke="#262626" stroke-width="1"/>
+  <text x="156" y="586" fill="#9A9A9A" font-family="Inter, sans-serif" font-size="13" letter-spacing="2">SHAP EXPLAINABILITY · HYDRAULIC CYCLE ANOMALY DRIVERS</text>
+  <text x="156" y="640" fill="#EDEDED" font-family="Inter, sans-serif" font-size="15">Boom Cylinder Relief Pressure Drift</text>
+  <rect x="520" y="624" width="760" height="20" fill="#1E1E1E"/><rect x="520" y="624" width="610" height="20" fill="#C8DE5B"/>
+  <text x="1444" y="640" fill="#C8DE5B" font-family="Inter, sans-serif" font-size="14" text-anchor="end">+0.42 SHAP</text>
+
+  <text x="156" y="694" fill="#EDEDED" font-family="Inter, sans-serif" font-size="15">Hydraulic Return Oil Temp Slope (6h)</text>
+  <rect x="520" y="678" width="760" height="20" fill="#1E1E1E"/><rect x="520" y="678" width="480" height="20" fill="#A6BBEC"/>
+  <text x="1444" y="694" fill="#A6BBEC" font-family="Inter, sans-serif" font-size="14" text-anchor="end">+0.31 SHAP</text>
+
+  <text x="156" y="748" fill="#EDEDED" font-family="Inter, sans-serif" font-size="15">1D-CNN Pump Cavitation Cycle Score</text>
+  <rect x="520" y="732" width="760" height="20" fill="#1E1E1E"/><rect x="520" y="732" width="350" height="20" fill="#D8C9AC"/>
+  <text x="1444" y="748" fill="#D8C9AC" font-family="Inter, sans-serif" font-size="14" text-anchor="end">+0.24 SHAP</text>
+
+  <text x="156" y="802" fill="#9A9A9A" font-family="Inter, sans-serif" font-size="13" letter-spacing="1.5">TEAM ICHIBAN CAPSTONE · CENTEXS KUCHING &amp; GAMUDA TECHNOLOGIES (SARAWAK COHORT 1 · NOV 2026)</text>
+</svg>

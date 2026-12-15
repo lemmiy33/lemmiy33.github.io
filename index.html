@@ -1,31 +1,2313 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Alim Nasrudin — Portfolio</title>
-    <meta
-      name="description"
-      content="Alim Nasrudin's work in applied AI, software, field surveys, and film production."
-    />
-    <meta name="author" content="Alim Nasrudin" />
-    <meta property="og:title" content="Alim Nasrudin — Portfolio" />
-    <meta
-      property="og:description"
-      content="Applied AI, software, field surveys, and film production by Alim Nasrudin."
-    />
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" href="/favicon.ico" type="image/x-icon" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
-    />
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alim Nasrudin — Junior Full-Stack &amp; AI Developer | AI &amp; Cloud Systems | Field Operation Specialist</title>
+  <meta name="description" content="Portfolio of Md ’Alim Akmal bin Md Nasrudin (Alim Nasrudin) in Kuching, Sarawak, Malaysia—bridging machine learning, modern full-stack web apps, real-time telemetry, cloud systems, and field data operations.">
+  <meta name="keywords" content="Alim Nasrudin, full-stack developer, AI developer, cloud systems, field operations, Python, FastAPI, React, TypeScript, PostgreSQL, Kuching, Sarawak, Malaysia">
+  <meta property="og:title" content="Alim Nasrudin — Full-Stack AI, Cloud Systems &amp; Field Operations">
+  <meta property="og:description" content="Junior Full-Stack &amp; AI Developer, AI &amp; Cloud Systems practitioner, and Field Operation Specialist based in Kuching, Sarawak, Malaysia.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Cormorant:wght@500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=Jost:wght@400;500&family=Newsreader:opsz,wght@6..72,300;6..72,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink-black-1: #121212;
+      --ink-black-0: #0A0A0A;
+      --strip-black: #141414;
+      --hair-dark: #2E2E2E;
+      --hair-strip: #3A3A3A;
+      --paper-white: #F5F5F3;
+      --text-on-dark: #EDEDED;
+      --firestarter-ink: #E6E6E6;
+      --cells-bg: #FAFAF8;
+      --card-grey: #F3F3F3;
+      --cells-ink: #2B2B2B;
+      --cells-muted: #A6A6A6;
+      --cells-body: #7B7B7B;
+      --rule-active: #4A4A4A;
+      --rule-idle: #DADADA;
+      --white: #FFFFFF;
+      --bento-ink: #111111;
+      --bento-eyebrow: #5A5A5A;
+      --bento-body: #6A6A6A;
+      --office-rule: #CFCFCF;
+      --office-ink: #111111;
+      --lime-top: #C8DE5B;
+      --index-grey: #D4D4D2;
+      --index-ink: #161616;
+      --index-rule: #3C3C3C;
+      --preview-black: #0B0B0B;
+
+      --font-sans: 'Inter', 'Nimbus Sans', 'Liberation Sans', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+      --font-archivo: 'Archivo', 'Nimbus Sans Narrow', 'Liberation Sans Narrow', 'Roboto Condensed', sans-serif;
+      --font-italic-serif: 'Instrument Serif', 'Nimbus Roman', Georgia, serif;
+      --font-editorial-serif: 'Newsreader', 'Liberation Serif', Georgia, serif;
+      --font-geo: 'Jost', 'Futura', sans-serif;
+      --font-wordmark: 'Cormorant', 'Liberation Serif', Georgia, serif;
+      --page-gutter: 20px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      background: #000000;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: #000000;
+      color: var(--paper-white);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: clip;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    button:focus-visible,
+    a:focus-visible {
+      outline: 2px solid #8FA6DE;
+      outline-offset: 3px;
+    }
+
+    .wrap {
+      max-width: 1440px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    /* ============================================================
+       TOP NAVIGATION BAR & DIALOG MENU
+       ============================================================ */
+    .site-header {
+      background-color: transparent;
+      position: relative;
+      z-index: 40;
+      padding: 16px var(--page-gutter);
+    }
+
+    #about,
+    #firestarter-heading,
+    #strip-grid,
+    #cells-heading,
+    #bento-heading,
+    #selected-heading,
+    #contact {
+      scroll-margin-top: 84px;
+    }
+
+    .site-header-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .site-brand {
+      font-family: var(--font-sans);
+      font-weight: 500;
+      font-size: 13px;
+      line-height: 1;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #CFCFCC;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: color 160ms ease;
+    }
+
+    .site-brand:hover {
+      color: #FFFFFF;
+    }
+
+    .site-nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .nav-menu-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background-color: #1C1C1C;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1), transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .nav-menu-btn:hover {
+      background-color: #2A2A2A;
+    }
+
+    .nav-menu-btn:active {
+      transform: scale(0.96);
+    }
+
+    .nav-menu-bars {
+      width: 18px;
+      height: 10px;
+      position: relative;
+      display: block;
+    }
+
+    .nav-menu-bars span {
+      position: absolute;
+      left: 0;
+      width: 18px;
+      height: 2.5px;
+      background-color: #FFFFFF;
+      border-radius: 1px;
+      transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .nav-menu-bars span:first-child { top: 0; }
+    .nav-menu-bars span:last-child { bottom: 0; }
+    .nav-menu-btn[aria-expanded="true"] .nav-menu-bars span:first-child { transform: translateY(3.75px) rotate(45deg); }
+    .nav-menu-btn[aria-expanded="true"] .nav-menu-bars span:last-child { transform: translateY(-3.75px) rotate(-45deg); }
+
+    .nav-about-btn {
+      height: 48px;
+      padding: 0 32px;
+      border-radius: 999px;
+      background-color: #1C1C1C;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+      color: #FFFFFF;
+      font-family: var(--font-sans);
+      font-weight: 500;
+      font-size: 16px;
+      line-height: 1;
+      letter-spacing: -0.01em;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1), transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .nav-about-btn:hover { background-color: #2A2A2A; }
+    .nav-about-btn:active { transform: scale(0.98); }
+
+    /* Navigation Dialog Modal */
+    .nav-dialog-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(0, 0, 0, 0.74);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-end;
+      padding: 80px 20px 20px;
+      opacity: 0;
+      transition: opacity 200ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .nav-dialog-backdrop[hidden] { display: none; }
+    .nav-dialog-backdrop.is-open { opacity: 1; }
+
+    .nav-dialog {
+      width: 100%;
+      max-width: 440px;
+      max-height: calc(100dvh - 104px);
+      overflow-y: auto;
+      background: #141414;
+      border: 1px solid #2A2A2A;
+      border-radius: 20px;
+      padding: 24px;
+      color: var(--paper-white);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+      transform: translateY(-10px) scale(0.98);
+      opacity: 0;
+      transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), opacity 200ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .nav-dialog-backdrop.is-open .nav-dialog {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+
+    .nav-dialog-head {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-bottom: 16px;
+    }
+
+    .nav-dialog-close {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #222222;
+      color: #FFFFFF;
+      font-size: 18px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 160ms ease;
+    }
+
+    .nav-dialog-close:hover { background: #303030; }
+
+    .nav-dialog-list {
+      list-style: none;
+      margin: 8px 0 0 0;
+      padding: 0;
+    }
+
+    .nav-dialog-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 52px;
+      padding: 12px 4px;
+      text-decoration: none;
+      color: #EDEDED;
+      transition: color 160ms ease;
+    }
+
+    .nav-dialog-link-main {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+    }
+
+    .nav-dialog-num {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      color: #7D7D7D;
+    }
+
+    .nav-dialog-label {
+      font-family: var(--font-archivo);
+      font-variation-settings: "wdth" 88, "wght" 400;
+      font-stretch: 88%;
+      font-size: 22px;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+    }
+
+    .nav-dialog-link:hover .nav-dialog-label,
+    .nav-dialog-link[aria-current="page"] .nav-dialog-label {
+      color: #FFFFFF;
+    }
+
+    .nav-dialog-link[aria-current="page"] .nav-dialog-num {
+      color: var(--lime-top);
+    }
+
+    .nav-dialog-foot {
+      margin-top: 18px;
+      padding-top: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 12px;
+    }
+
+    .nav-dialog-cta {
+      height: 40px;
+      padding: 0 18px;
+      border-radius: 999px;
+      background: #C6C99E;
+      color: #161712;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 160ms ease;
+    }
+
+    .nav-dialog-cta:hover { background: #D5D8AF; }
+
+    @media (max-width: 767px) {
+      .site-header { padding: 14px var(--page-gutter); }
+      .nav-menu-btn { width: 44px; height: 44px; }
+      .nav-about-btn { height: 44px; padding: 0 24px; font-size: 15px; }
+      .nav-dialog-backdrop { padding: 72px 16px 16px; justify-content: center; }
+      .nav-dialog { padding: 20px; }
+    }
+
+    /* ============================================================
+       SECTION 1: WHO I AM / CORE PRINCIPLES
+       ============================================================ */
+    .sec-hero {
+      background-color: #000000;
+      color: var(--paper-white);
+      padding: 1px var(--page-gutter) 68px;
+      position: relative;
+    }
+
+    .sec-hero .wrap {
+      max-width: 1400px;
+      padding: 0;
+    }
+
+    .eyebrow-dark {
+      font-family: var(--font-sans);
+      font-weight: 500;
+      font-size: 13px;
+      line-height: 1.3;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #A6A6A6;
+      margin: 28px 0 0 0;
+    }
+
+    .hero-headline-stage {
+      position: relative;
+      margin-top: 20px;
+      max-width: 1400px;
+    }
+
+    .hero-headline {
+      margin: 0;
+      font-family: var(--font-archivo);
+      font-variation-settings: "wdth" 70, "wght" 400;
+      font-stretch: 70%;
+      font-weight: 400;
+      font-size: clamp(32px, 3.7vw, 54px);
+      line-height: clamp(36px, 3.85vw, 56px);
+      letter-spacing: -0.015em;
+      color: var(--paper-white);
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-headline .italic-span {
+      font-family: var(--font-italic-serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.05em;
+      letter-spacing: -0.01em;
+      font-variation-settings: normal;
+      font-stretch: normal;
+      color: #FFFFFF;
+    }
+
+    .hero-bio-row {
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid var(--hair-dark);
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+      gap: 24px 48px;
+      align-items: start;
+    }
+
+    .hero-bio-copy {
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.62;
+      color: #D2D2CE;
+      max-width: 72ch;
+    }
+
+    .hero-direct-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: #BDBDB8;
+    }
+
+    .hero-direct-line {
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      align-items: center;
+    }
+
+    .hero-direct-link {
+      color: #FFFFFF;
+      text-decoration: none;
+      border-bottom: 1px solid #3C3C3C;
+      padding-bottom: 1px;
+      transition: border-color 160ms ease, color 160ms ease;
+    }
+
+    .hero-direct-link:hover {
+      border-color: var(--lime-top);
+      color: var(--lime-top);
+    }
+
+    .hero-sep {
+      color: #5A5A5A;
+    }
+
+    .values-eyebrow {
+      margin-top: 64px;
+      color: var(--paper-white);
+      font-size: 14px;
+    }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      column-gap: 32px;
+      row-gap: 24px;
+      margin-top: 21px;
+    }
+
+    .value-item {
+      font-family: var(--font-sans);
+      font-weight: 400;
+      font-size: 15.5px;
+      line-height: 23.5px;
+      color: var(--text-on-dark);
+      margin: 0;
+      max-width: 440px;
+    }
+
+    .value-item strong {
+      font-weight: 600;
+      color: #FFFFFF;
+    }
+
+    /* ============================================================
+       SECTION 2: SCATTERED GALLERY
+       ============================================================ */
+    .sec-gallery {
+      background-color: #000000;
+      padding: 0 var(--page-gutter);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .gallery-stage {
+      max-width: 1400px;
+      margin: 0 auto;
+      height: 920px;
+      position: relative;
+    }
+
+    .gallery-headline-wrap {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .gallery-headline {
+      margin: 0;
+      text-align: center;
+      font-family: var(--font-archivo);
+      font-variation-settings: "wdth" 88, "wght" 400;
+      font-stretch: 88%;
+      font-weight: 400;
+      font-size: clamp(38px, 5vw, 72px);
+      line-height: 1.02;
+      letter-spacing: -0.025em;
+      color: var(--firestarter-ink);
+      text-shadow: 0 2px 24px rgba(0, 0, 0, 0.72);
+    }
+
+    .float-photo {
+      position: absolute;
+      left: var(--x);
+      top: var(--y);
+      width: var(--w);
+      overflow: hidden;
+      background: #181818;
+      will-change: transform;
+      animation: galleryDrift var(--dur, 7.5s) ease-in-out var(--delay, 0s) infinite alternate;
+      z-index: 1;
+    }
+
+    .float-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 420ms cubic-bezier(0.2, 0.7, 0.2, 1), filter 420ms ease;
+    }
+
+    .float-photo:hover { z-index: 4; }
+    .float-photo:hover img { transform: scale(1.04); filter: brightness(1.08); }
+
+    @keyframes galleryDrift {
+      0% { transform: translate3d(0, -5px, 0); }
+      100% { transform: translate3d(0, 6px, 0); }
+    }
+
+    /* ============================================================
+       SECTION 3: ENGINEERING & FIELD HIGHLIGHTS STRIP
+       ============================================================ */
+    .sec-strip {
+      background-color: #000000;
+      padding: 18px var(--page-gutter) 44px;
+    }
+
+    .strip-grid {
+      max-width: 1400px;
+      margin: 0 auto;
+      border-top: 1px solid var(--hair-strip);
+      border-bottom: 1px solid var(--hair-strip);
+      padding: 16px 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      column-gap: 24px;
+      row-gap: 16px;
+    }
+
+    .strip-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      text-decoration: none;
+      color: var(--text-on-dark);
+    }
+
+    .strip-thumb {
+      width: 106px;
+      height: 70px;
+      flex: 0 0 106px;
+      background: #242424;
+      overflow: hidden;
+    }
+
+    .strip-thumb img {
+      width: 106px;
+      height: 70px;
+      object-fit: cover;
+      transition: transform 360ms ease;
+    }
+
+    .strip-title {
+      margin: 0;
+      font-family: var(--font-editorial-serif);
+      font-weight: 400;
+      font-size: 20px;
+      line-height: 23.5px;
+      color: var(--text-on-dark);
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      text-decoration: underline;
+      text-decoration-color: transparent;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+      transition: text-decoration-color 220ms ease;
+    }
+
+    .strip-item:hover .strip-title { text-decoration-color: var(--text-on-dark); }
+    .strip-item:hover .strip-thumb img { transform: scale(1.04); }
+
+    /* ============================================================
+       SECTION 4: END-TO-END PROCESS TIMELINE
+       ============================================================ */
+    .sec-cells {
+      background-color: #ffffff;
+      color: var(--cells-ink);
+      padding: 64px var(--page-gutter) 80px;
+    }
+
+    .cells-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .cells-title {
+      margin: 0;
+      font-family: var(--font-archivo);
+      font-weight: 300;
+      font-size: clamp(34px, 4.1vw, 58px);
+      line-height: 0.96;
+      letter-spacing: -0.02em;
+      color: var(--cells-ink);
+      max-width: 680px;
+    }
+
+    .timeline-row {
+      margin-top: 50px;
+      display: flex;
+      align-items: flex-end;
+      gap: 24px;
+    }
+
+    .timeline-col {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      flex: 1 1 0;
+      width: auto;
+      min-width: 0;
+      transition: flex-grow 520ms cubic-bezier(0.2, 0.7, 0.2, 1), flex-basis 520ms cubic-bezier(0.2, 0.7, 0.2, 1);
+      position: relative;
+    }
+
+    .timeline-col.is-active {
+      flex: 1.9 1 0;
+    }
+
+    .timeline-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      text-align: left;
+      width: 100%;
+    }
+
+    .timeline-media {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: var(--card-grey);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .timeline-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 520ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+
+    .timeline-btn:hover .timeline-media img { transform: scale(1.03); }
+
+    .timeline-rule {
+      width: 100%;
+      height: 2px;
+      margin-top: 16px;
+      background: var(--rule-idle);
+      transition: background-color 300ms ease;
+    }
+
+    .timeline-col.is-active .timeline-rule { background: var(--rule-active); }
+
+    .timeline-label {
+      margin-top: 12px;
+      font-family: var(--font-editorial-serif);
+      font-weight: 300;
+      font-size: 22px;
+      line-height: 26px;
+      color: var(--cells-muted);
+      transition: color 300ms ease;
+    }
+
+    .timeline-col.is-active .timeline-label { color: var(--cells-ink); }
+
+    .timeline-detail-anchor {
+      position: relative;
+      min-height: 150px;
+      margin-top: 26px;
+    }
+
+    .timeline-detail {
+      width: 360px;
+      max-width: 100%;
+      transition: opacity 280ms ease, transform 280ms ease, margin-left 520ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+
+    .timeline-detail.is-switching {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+
+    .timeline-detail-heading {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 17px;
+      line-height: 24px;
+      color: var(--cells-ink);
+    }
+
+    .timeline-detail-body {
+      margin: 10px 0 0 0;
+      font-family: var(--font-sans);
+      font-weight: 400;
+      font-size: 16px;
+      line-height: 25px;
+      color: var(--cells-body);
+    }
+
+    /* ============================================================
+       SECTION 5: FEATURED CASE STUDIES BENTO
+       ============================================================ */
+    .sec-bento {
+      background: var(--white);
+      color: var(--bento-ink);
+      padding: 26px var(--page-gutter) 70px;
+    }
+
+    .bento-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .bento-grid {
+      display: grid;
+      grid-template-columns: 686fr 324fr 324fr;
+      column-gap: 37px;
+      row-gap: 44px;
+      align-items: start;
+    }
+
+    .bento-card {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .bento-card-lead {
+      grid-column: 1 / 2;
+      grid-row: 1 / 3;
+    }
+
+    .bento-img-wrap {
+      width: 100%;
+      overflow: hidden;
+      background: #141414;
+    }
+
+    .bento-img-wrap.ratio-16x9 { aspect-ratio: 16 / 9; }
+    .bento-img-wrap.ratio-4x3 { aspect-ratio: 4 / 3; }
+
+    .bento-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 420ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+
+    .bento-card:hover .bento-img-wrap img { transform: scale(1.03); }
+
+    .bento-eyebrow {
+      margin: 16px 0 0 0;
+      font-family: var(--font-sans);
+      font-weight: 500;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      line-height: 1.3;
+      color: var(--bento-eyebrow);
+    }
+
+    .bento-title {
+      margin: 10px 0 0 0;
+      font-family: var(--font-editorial-serif);
+      font-optical-sizing: auto;
+      font-weight: 300;
+      color: var(--bento-ink);
+      text-decoration: underline;
+      text-decoration-color: transparent;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1px;
+      transition: text-decoration-color 220ms ease;
+    }
+
+    .bento-card:hover .bento-title { text-decoration-color: var(--bento-ink); }
+
+    .bento-card-lead .bento-title {
+      font-size: clamp(28px, 2.7vw, 38px);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      max-width: 560px;
+    }
+
+    .bento-card-sub .bento-title {
+      font-size: 21px;
+      line-height: 24px;
+      letter-spacing: -0.015em;
+    }
+
+    .bento-dek {
+      margin: 10px 0 0 0;
+      font-family: var(--font-sans);
+      font-weight: 400;
+      font-size: 13px;
+      line-height: 19px;
+      color: var(--bento-body);
+    }
+
+    .bento-card-lead .bento-dek { max-width: 560px; font-size: 14.5px; line-height: 22px; }
+
+    /* ============================================================
+       SECTION 6: VERIFICATION STATEMENT & ARCHIVE MARQUEE
+       ============================================================ */
+    .sec-office {
+      background: var(--white);
+      color: var(--office-ink);
+      padding-top: 104px;
+      padding-bottom: 96px;
+      overflow: hidden;
+    }
+
+    .culture-statement {
+      margin: 0 auto;
+      padding: 0 var(--page-gutter);
+      max-width: 960px;
+      text-align: center;
+      font-family: var(--font-editorial-serif);
+      font-optical-sizing: auto;
+      font-weight: 300;
+      font-size: clamp(32px, 4.4vw, 60px);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      color: var(--office-ink);
+    }
+
+    .culture-marquee-viewport {
+      margin-top: 110px;
+      width: 100%;
+      overflow: hidden;
+      height: 360px;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .culture-marquee-track {
+      display: flex;
+      align-items: flex-end;
+      width: max-content;
+      will-change: transform;
+      animation: marqueeScroll 42s linear infinite;
+    }
+
+    .culture-marquee-viewport:hover .culture-marquee-track { animation-play-state: paused; }
+
+    .culture-marquee-group {
+      display: flex;
+      align-items: flex-end;
+      gap: 16px;
+      padding-right: 16px;
+    }
+
+    .culture-item {
+      flex: 0 0 auto;
+      overflow: hidden;
+      background: #141414;
+      transition: transform 300ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+
+    .culture-item:hover { transform: scale(1.04); }
+
+    .culture-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ============================================================
+       SECTION 7: SELECTED WORK DIRECTORY
+       ============================================================ */
+    .sec-selected {
+      background: #000000;
+      color: #FFFFFF;
+      padding: 56px var(--page-gutter) 84px;
+      position: relative;
+    }
+
+    .selected-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .selected-header {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      align-items: start;
+      min-height: 210px;
+      padding-bottom: 40px;
+      gap: 24px;
+    }
+
+    .selected-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .selected-label {
+      margin: 0;
+      font-family: var(--font-archivo);
+      font-variation-settings: "wdth" 88, "wght" 600;
+      font-stretch: 88%;
+      font-weight: 600;
+      font-size: 17px;
+      line-height: 1.1;
+      text-transform: uppercase;
+      color: #FFFFFF;
+    }
+
+    .selected-all-link {
+      color: #A6A6A6;
+      font-size: 13.5px;
+      text-decoration: none;
+      width: fit-content;
+      border-bottom: 1px solid #3A3A3A;
+      padding-bottom: 2px;
+      transition: color 160ms ease, border-color 160ms ease;
+    }
+
+    .selected-all-link:hover {
+      color: #FFFFFF;
+      border-color: #FFFFFF;
+    }
+
+    .selected-statement {
+      margin: 0;
+      font-family: var(--font-archivo);
+      font-variation-settings: "wdth" 74, "wght" 400;
+      font-stretch: 74%;
+      font-weight: 400;
+      font-size: clamp(24px, 2.85vw, 42px);
+      line-height: clamp(30px, 3.4vw, 50px);
+      letter-spacing: -0.01em;
+      color: #FFFFFF;
+      text-indent: 96px;
+    }
+
+    .folio-directory-wrap {
+      position: relative;
+    }
+
+    .folio-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .folio-row {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      min-height: 106px;
+      border-top: 1px solid rgba(255, 255, 255, 0.32);
+      padding: 14px 0;
+      gap: 16px;
+      transition: background-color 240ms ease;
+      cursor: pointer;
+    }
+
+    .folio-row:last-child { border-bottom: 1px solid rgba(255, 255, 255, 0.32); }
+
+    .folio-row:hover,
+    .folio-row.is-active {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .folio-name {
+      font-family: var(--font-italic-serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(34px, 4.1vw, 58px);
+      line-height: 1.04;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+      transform: translateX(0);
+      transition: transform 300ms cubic-bezier(0.2, 0.7, 0.2, 1);
+      white-space: nowrap;
+    }
+
+    .folio-row:hover .folio-name { transform: translateX(10px); }
+
+    .folio-mid-note {
+      padding-left: 24px;
+      font-family: var(--font-sans);
+      font-weight: 400;
+      font-size: 13px;
+      line-height: 18px;
+      color: #A6A6A6;
+    }
+
+    .folio-tag {
+      font-family: var(--font-archivo);
+      font-variation-settings: "wdth" 88, "wght" 400;
+      font-stretch: 88%;
+      font-weight: 400;
+      font-size: 18px;
+      line-height: 1.2;
+      color: #FFFFFF;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    /* Floating Preview Card */
+    .preview-card {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 460px;
+      height: 284px;
+      background: var(--preview-black);
+      z-index: 5;
+      pointer-events: none;
+      overflow: hidden;
+      border: 1px solid #2A2A2A;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.55);
+      will-change: transform;
+      transition: transform 450ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+
+    .preview-card-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: opacity 280ms ease, filter 280ms ease;
+    }
+
+    .preview-card-bg.is-tinted { filter: brightness(0.46) contrast(1.06); }
+
+    .preview-card-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.58) 0%, rgba(0, 0, 0, 0.35) 45%, rgba(0, 0, 0, 0.72) 100%);
+    }
+
+    .preview-card-ui {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 18px 20px;
+      text-align: center;
+    }
+
+    .preview-nav {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-sans);
+      font-weight: 500;
+      font-size: 9px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #CFCFCC;
+    }
+
+    .preview-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .preview-title {
+      margin: 0;
+      font-family: var(--font-archivo);
+      font-variation-settings: "wdth" 88, "wght" 600;
+      font-stretch: 88%;
+      font-weight: 600;
+      font-size: clamp(26px, 2.5vw, 38px);
+      line-height: 1;
+      letter-spacing: -0.015em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+    }
+
+    .preview-sub {
+      margin: 0;
+      max-width: 340px;
+      font-family: var(--font-sans);
+      font-weight: 400;
+      font-size: 11px;
+      line-height: 15.5px;
+      color: #E0E0DC;
+    }
+
+    .preview-pill {
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-sans);
+      font-size: 10px;
+      color: #FFFFFF;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .d { display: inline; }
+
+    /* ============================================================
+       RESPONSIVE BREAKPOINTS
+       ============================================================ */
+    @media (max-width: 1380px) {
+      .timeline-row { gap: 16px; }
+      .timeline-detail { width: 300px; }
+    }
+
+    @media (max-width: 1199px) {
+      .d { display: none; }
+      .hero-bio-row { grid-template-columns: 1fr; }
+      .values-grid { grid-template-columns: repeat(2, 1fr); }
+      .strip-grid { grid-template-columns: 1fr; }
+      .selected-header { grid-template-columns: 260px 1fr; }
+      .selected-statement { text-indent: 48px; }
+      .folio-name { font-size: clamp(32px, 4.5vw, 48px); }
+    }
+
+    @media (max-width: 960px) {
+      .sec-cells { padding-top: 48px; padding-bottom: 60px; }
+      .bento-grid { grid-template-columns: 1fr 1fr; column-gap: 20px; row-gap: 32px; }
+      .bento-card-lead { grid-column: 1 / 3; grid-row: auto; }
+      .selected-header { grid-template-columns: 1fr; min-height: auto; }
+      .preview-card {
+        position: relative;
+        transform: none !important;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 10;
+        margin-bottom: 24px;
+      }
+      .folio-mid-note { display: none; }
+    }
+
+    @media (max-width: 767px) {
+      :root { --page-gutter: 16px; }
+      .site-header-inner { gap: 10px; }
+      .site-brand {
+        font-size: 11px;
+        letter-spacing: 0.05em;
+        flex-shrink: 1;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .site-nav-actions { gap: 8px; }
+      .nav-menu-btn { width: 40px; height: 40px; }
+      .nav-about-btn { height: 40px; padding: 0 18px; font-size: 14px; }
+      .sec-cells { padding-top: 44px; padding-bottom: 56px; }
+      .hero-headline { font-size: 32px; line-height: 36px; font-variation-settings: "wdth" 80, "wght" 400; font-stretch: 80%; }
+      .hero-headline .italic-span { font-size: 34px; }
+      .values-eyebrow { margin-top: 44px; }
+      .values-grid { grid-template-columns: 1fr; row-gap: 18px; }
+      .value-item { font-size: 15px; line-height: 22px; max-width: none; }
+
+      .gallery-stage { height: auto; padding: 56px 0 36px; }
+      .gallery-headline-wrap { position: static; padding: 0 0 32px 0; }
+      .gallery-headline { font-size: 38px; line-height: 42px; }
+      .gallery-masonry-mobile { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; align-items: start; }
+      .float-photo { position: static; width: 100%; height: auto; animation: none; }
+
+      .strip-thumb { width: 92px; height: 62px; flex-basis: 92px; }
+      .strip-thumb img { width: 92px; height: 62px; }
+      .strip-title { font-size: 16px; line-height: 20px; }
+
+      .cells-title { font-size: 32px; line-height: 36px; }
+      .timeline-row { margin-top: 32px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; gap: 14px; }
+      .timeline-col { flex: 0 0 120px; width: 120px; scroll-snap-align: start; }
+      .timeline-col.is-active { flex: 0 0 230px; width: 230px; }
+      .timeline-label { font-size: 17px; line-height: 22px; }
+      .timeline-detail-anchor { margin-top: 20px; min-height: 130px; }
+      .timeline-detail { margin-left: 0 !important; width: 100%; }
+
+      .bento-grid { grid-template-columns: 1fr; row-gap: 32px; }
+      .bento-card-lead { grid-column: 1 / 2; }
+      .bento-card-lead .bento-title { font-size: 28px; line-height: 30px; }
+
+      .sec-office { padding-top: 64px; padding-bottom: 64px; }
+      .culture-statement { font-size: 26px; line-height: 32px; }
+      .culture-marquee-viewport { margin-top: 56px; height: 212px; }
+      .culture-item { zoom: 0.72; }
+
+      .selected-statement { font-size: 24px; line-height: 30px; text-indent: 32px; }
+      .folio-row { min-height: 76px; padding: 14px 0; grid-template-columns: 1fr auto; }
+      .folio-name { font-size: 32px; white-space: normal; }
+      .folio-tag { font-size: 13px; }
+    }
+
+    /* ============================================================
+       FOOTER
+       ============================================================ */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .sec-footer {
+      background-color: #000000;
+      color: #FFFFFF;
+      padding: 56px var(--page-gutter) 0;
+      border-top: 1px solid #1E1E1E;
+    }
+
+    .footer-top-grid {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      gap: 48px 64px;
+      align-items: start;
+    }
+
+    .footer-nav-cols {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px 32px;
+    }
+
+    .footer-col-heading {
+      margin: 0 0 18px 0;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+    }
+
+    .footer-col-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .footer-col-link {
+      display: inline-block;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.25;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      text-decoration: none;
+      text-align: left;
+      transition: color 180ms ease;
+    }
+
+    .footer-col-link:hover,
+    .footer-col-link:focus-visible { color: #F9EC96; }
+
+    .footer-newsletter-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .footer-newsletter-heading {
+      margin: 0 0 16px 0;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+    }
+
+    .footer-form { width: 100%; }
+
+    .footer-pill-field {
+      position: relative;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      background-color: #FFFFFF;
+      border-radius: 999px;
+      height: 52px;
+      padding: 4px;
+    }
+
+    .footer-input {
+      width: 100%;
+      height: 100%;
+      padding: 0 52px;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: #231719;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 500;
+      text-align: center;
+      outline: none;
+    }
+
+    .footer-input::placeholder { color: #5E5052; opacity: 1; }
+
+    .footer-submit {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      color: #231719;
+      font-size: 18px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 180ms ease;
+    }
+
+    .footer-submit:hover { background-color: #F9EC96; }
+
+    .footer-socials {
+      margin-top: 22px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .footer-social-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #CFCFCC;
+      text-decoration: none;
+      transition: color 160ms ease;
+    }
+
+    .footer-social-link:hover { color: #FFFFFF; }
+    .footer-social-link svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+    .footer-status {
+      margin: 12px 0 0 0;
+      min-height: 20px;
+      font-size: 13px;
+      line-height: 1.4;
+      color: #F9EC96;
+    }
+
+    .footer-brand-stage {
+      max-width: 1400px;
+      margin: 28px auto 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .footer-wordmark {
+      margin: 0;
+      width: 100%;
+      text-align: center;
+      font-family: var(--font-archivo);
+      font-variation-settings: "wdth" 115, "wght" 900;
+      font-stretch: 115%;
+      font-weight: 900;
+      font-size: clamp(42px, 13.8vw, 205px);
+      line-height: 0.82;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      white-space: nowrap;
+      padding-bottom: 8px;
+    }
+
+    @media (max-width: 1024px) {
+      .footer-top-grid { grid-template-columns: 1fr; gap: 40px; }
+    }
+
+    @media (max-width: 767px) {
+      .sec-footer { padding: 36px var(--page-gutter) 0; }
+      .footer-nav-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 12px; }
+      .footer-col-heading { font-size: 12.5px; margin-bottom: 14px; }
+      .footer-col-link { font-size: 11.5px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .float-photo,
+      .culture-marquee-track { animation: none !important; }
+      .timeline-col,
+      .preview-card,
+      .folio-name,
+      .footer-col-link,
+      .footer-submit { transition: none !important; }
+    }
+  </style>
+</head>
+<body id="top">
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="./index.html" class="site-brand">Alim Nasrudin · Kuching, Sarawak</a>
+      <nav class="site-nav-actions" aria-label="Primary navigation">
+        <button
+          type="button"
+          class="nav-menu-btn"
+          id="nav-menu-btn"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="nav-menu-dialog"
+        >
+          <span class="nav-menu-bars" aria-hidden="true">
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+        <a href="./about.html" class="nav-about-btn" id="nav-about-btn">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="nav-dialog-backdrop" id="nav-dialog-backdrop" hidden>
+    <div class="nav-dialog" id="nav-menu-dialog" role="dialog" aria-modal="true" aria-label="Navigation">
+      <div class="nav-dialog-head">
+        <button type="button" class="nav-dialog-close" id="nav-dialog-close" aria-label="Close navigation menu">✕</button>
+      </div>
+      <nav aria-label="Portfolio sections">
+        <ul class="nav-dialog-list">
+          <li class="nav-dialog-item">
+            <a href="./index.html" class="nav-dialog-link" aria-current="page">
+              <span class="nav-dialog-link-main">
+                <span class="nav-dialog-num">01.</span>
+                <span class="nav-dialog-label">Home</span>
+              </span>
+            </a>
+          </li>
+          <li class="nav-dialog-item">
+            <a href="./work.html" class="nav-dialog-link">
+              <span class="nav-dialog-link-main">
+                <span class="nav-dialog-num">02.</span>
+                <span class="nav-dialog-label">Selected Work</span>
+              </span>
+            </a>
+          </li>
+          <li class="nav-dialog-item">
+            <a href="./materials.html" class="nav-dialog-link">
+              <span class="nav-dialog-link-main">
+                <span class="nav-dialog-num">03.</span>
+                <span class="nav-dialog-label">Stack &amp; Systems</span>
+              </span>
+            </a>
+          </li>
+          <li class="nav-dialog-item">
+            <a href="./practice.html" class="nav-dialog-link">
+              <span class="nav-dialog-link-main">
+                <span class="nav-dialog-num">04.</span>
+                <span class="nav-dialog-label">Workflow &amp; Process</span>
+              </span>
+            </a>
+          </li>
+          <li class="nav-dialog-item">
+            <a href="./about.html" class="nav-dialog-link">
+              <span class="nav-dialog-link-main">
+                <span class="nav-dialog-num">05.</span>
+                <span class="nav-dialog-label">About &amp; Credentials</span>
+              </span>
+            </a>
+          </li>
+          <li class="nav-dialog-item">
+            <a href="./inquiries.html" class="nav-dialog-link">
+              <span class="nav-dialog-link-main">
+                <span class="nav-dialog-num">06.</span>
+                <span class="nav-dialog-label">Contact</span>
+              </span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+      <div class="nav-dialog-foot">
+        <a href="./inquiries.html" class="nav-dialog-cta" id="nav-dialog-cta">
+          <span>Get in Touch</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <main class="page-root">
+    <!-- SECTION 1: WHO I AM / CORE PRINCIPLES -->
+    <section id="about" class="sec-hero" aria-label="About Alim Nasrudin">
+      <div class="wrap">
+        <p class="eyebrow-dark">Md ’Alim Akmal bin Md Nasrudin · Kuching, Sarawak, Malaysia</p>
+        <div class="hero-headline-stage">
+          <h1 class="hero-headline">
+            Hello, I’m Alim Nasrudin — <span class="italic-span">Junior Full-Stack &amp; AI Developer</span>,<br class="d">
+            AI &amp; Cloud Systems practitioner, and Field Operation Specialist.<br class="d">
+            I bridge predictive machine learning, real-time telemetry, and<br class="d">
+            rigorous field data operations from Sarawak to production.
+          </h1>
+        </div>
+
+        <div class="hero-bio-row">
+          <p class="hero-bio-copy">
+            Trained in AI &amp; Cloud for Construction (Sarawak Cohort 1) at CENTEXS Kuching and Gamuda Technologies (Nov 2026), I build end-to-end systems using Python, FastAPI, Express, React, TypeScript, and PostgreSQL—pairing verifiable engineering with hands-on discipline across environmental audits, socioeconomic surveys, and broadcast DIT workflows.
+          </p>
+          <div class="hero-direct-meta">
+            <p class="hero-direct-line">
+              <a href="mailto:lemmiy95@gmail.com" class="hero-direct-link">lemmiy95@gmail.com</a>
+              <span class="hero-sep" aria-hidden="true">·</span>
+              <a href="tel:+601121314121" class="hero-direct-link">+60 11-2131 4121</a>
+            </p>
+            <p class="hero-direct-line">
+              <a href="https://linkedin.com/in/lemmiy" target="_blank" rel="noopener noreferrer" class="hero-direct-link">linkedin.com/in/lemmiy</a>
+              <span class="hero-sep" aria-hidden="true">·</span>
+              <a href="https://github.com/lemmiy33" target="_blank" rel="noopener noreferrer" class="hero-direct-link">github.com/lemmiy33</a>
+            </p>
+            <p class="hero-direct-line">
+              <span>Full-Stack &amp; AI</span>
+              <span class="hero-sep" aria-hidden="true">·</span>
+              <span>Environmental</span>
+              <span class="hero-sep" aria-hidden="true">·</span>
+              <span>SIA</span>
+              <span class="hero-sep" aria-hidden="true">·</span>
+              <span>DIT &amp; Systems</span>
+            </p>
+          </div>
+        </div>
+
+        <h2 class="eyebrow-dark values-eyebrow">CORE PRINCIPLES</h2>
+        <div class="values-grid" id="values-grid"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: APPLIED ENGINEERING & FIELD GALLERY -->
+    <section class="sec-gallery" aria-labelledby="firestarter-heading">
+      <div class="gallery-stage" id="gallery-stage">
+        <div class="gallery-headline-wrap">
+          <h2 id="firestarter-heading" class="gallery-headline">
+            Applied AI &amp; cloud systems.<br>
+            Verified in the field.
+          </h2>
+        </div>
+        <div class="gallery-masonry-mobile" id="gallery-items"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: KEY WORK HIGHLIGHTS STRIP -->
+    <section class="sec-strip" aria-label="Featured engineering and field highlights">
+      <div class="strip-grid" id="strip-grid"></div>
+    </section>
+
+    <!-- SECTION 4: END-TO-END WORKFLOW TIMELINE -->
+    <section class="sec-cells" aria-labelledby="cells-heading">
+      <div class="cells-inner">
+        <h2 id="cells-heading" class="cells-title">
+          From field telemetry to<br class="d">
+          verified production systems
+        </h2>
+        <div class="timeline-row" id="timeline-row" role="tablist" aria-label="Engineering and field operations timeline"></div>
+        <div class="timeline-detail-anchor" id="timeline-detail-anchor" role="tabpanel">
+          <div class="timeline-detail" id="timeline-detail">
+            <h3 class="timeline-detail-heading" id="timeline-detail-heading"></h3>
+            <p class="timeline-detail-body" id="timeline-detail-body"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: SELECTED ENGINEERING & FIELD CASE STUDIES -->
+    <section class="sec-bento" id="bento-heading" aria-label="Selected AI, cloud, and field operations case studies">
+      <div class="bento-inner">
+        <div class="bento-grid" id="bento-grid"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: DATA INTEGRITY STATEMENT & ARCHIVE MARQUEE -->
+    <section class="sec-office" aria-labelledby="culture-heading">
+      <h2 id="culture-heading" class="culture-statement">
+        Every dataset, checksum, and system state is verified before it is trusted.
+      </h2>
+      <div class="culture-marquee-viewport" aria-label="Systems and field operations visual archive">
+        <div class="culture-marquee-track" id="culture-marquee-track"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: SELECTED WORK DIRECTORY -->
+    <section class="sec-selected" aria-labelledby="selected-heading">
+      <div class="selected-inner">
+        <div class="selected-header">
+          <div class="selected-meta">
+            <h2 id="selected-heading" class="selected-label">SELECTED WORK</h2>
+            <a href="./work.html" class="selected-all-link">Filter all 7 projects by discipline ↗</a>
+          </div>
+          <p class="selected-statement">
+            Spanning Full-Stack &amp; AI platforms, cloud &amp; DIT pipelines,<br class="d">
+            environmental compliance audits, and socioeconomic field<br class="d">
+            surveys across Sarawak and Malaysia.
+          </p>
+        </div>
+
+        <div class="folio-directory-wrap" id="folio-directory-wrap">
+          <div class="preview-card" id="preview-card" aria-hidden="true">
+            <img class="preview-card-bg is-tinted" id="preview-card-bg" src="./src/assets/images/excavator_ai_telemetry_1797333227818.jpg" width="460" height="284" alt="" loading="lazy" referrerpolicy="no-referrer">
+            <div class="preview-card-scrim"></div>
+            <div class="preview-card-ui">
+              <div class="preview-nav" id="preview-nav">
+                <span id="preview-meta-left">FULL-STACK &amp; AI</span>
+                <span id="preview-meta-mid">KUCHING, SARAWAK</span>
+                <span id="preview-meta-right">2026</span>
+              </div>
+              <div class="preview-center">
+                <h3 class="preview-title" id="preview-title">REPAIR</h3>
+                <p class="preview-sub" id="preview-sub">48-hour hydraulic excavator failure-prediction and diagnostics platform with LightGBM (0.951 PR-AUC), 1D-CNN checks, LangGraph + Gemini work orders, and MQTT telemetry.</p>
+                <span class="preview-pill">Read Case Study</span>
+              </div>
+              <div aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <ul class="folio-list" id="folio-list" aria-label="Selected projects and field engagements"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sec-footer" id="contact" aria-labelledby="footer-heading">
+    <div class="footer-top-grid">
+      <nav class="footer-nav-cols" aria-label="Footer directory">
+        <div>
+          <h2 class="footer-col-heading">Work</h2>
+          <ul class="footer-col-list">
+            <li><a href="./work.html" class="footer-col-link">Selected Work</a></li>
+            <li><a href="./case-study.html?project=repair" class="footer-col-link">repAIr Capstone</a></li>
+            <li><a href="./materials.html" class="footer-col-link">Stack &amp; Systems</a></li>
+            <li><a href="./practice.html" class="footer-col-link">Workflow &amp; Process</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-col-heading">Profile</h2>
+          <ul class="footer-col-list">
+            <li><a href="./about.html" class="footer-col-link">About Alim</a></li>
+            <li><a href="./about.html#credentials" class="footer-col-link">Credentials</a></li>
+            <li><a href="./about.html#japan-exchange" class="footer-col-link">Japan Exchange</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-col-heading">Connect</h2>
+          <ul class="footer-col-list">
+            <li><a href="./inquiries.html" class="footer-col-link">Contact Form</a></li>
+            <li><button type="button" class="footer-col-link" data-copy-text="lemmiy95@gmail.com" data-copy-label="Email">Copy Email</button></li>
+            <li><button type="button" class="footer-col-link" data-copy-text="+60 11-2131 4121" data-copy-label="Phone">Copy Phone</button></li>
+            <li><a href="#top" class="footer-col-link">Back to Top</a></li>
+          </ul>
+        </div>
+      </nav>
+
+      <div class="footer-newsletter-col">
+        <h2 id="footer-heading" class="footer-newsletter-heading">Request CV or Architecture Notes</h2>
+        <form class="footer-form" id="footer-form" novalidate>
+          <div class="footer-pill-field">
+            <label for="footer-email" class="sr-only">Your email address</label>
+            <input
+              id="footer-email"
+              name="email"
+              type="email"
+              required
+              placeholder="Enter your email to request CV &amp; project links"
+              autocomplete="email"
+              class="footer-input"
+            >
+            <button type="submit" class="footer-submit" id="footer-submit" aria-label="Request CV and project links">
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </form>
+
+        <div class="footer-socials" aria-label="Direct contact and profiles">
+          <a href="https://linkedin.com/in/lemmiy" target="_blank" rel="noopener noreferrer" class="footer-social-link">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            <span>linkedin.com/in/lemmiy</span>
+          </a>
+          <a href="https://github.com/lemmiy33" target="_blank" rel="noopener noreferrer" class="footer-social-link">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"/></svg>
+            <span>github.com/lemmiy33</span>
+          </a>
+        </div>
+
+        <p class="footer-status" id="footer-status" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <div class="footer-brand-stage">
+      <p class="footer-wordmark" aria-label="Alim Nasrudin">NASRUDIN</p>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { PORTFOLIO_ASSETS, PORTFOLIO_PROJECTS, isValidEmail } from './src/portfolio-logic.ts';
+
+    const DATA = {
+      values: [
+        {
+          lead: "Data Integrity & Verification.",
+          body: "From environmental compliance audits, socioeconomic surveys, and checksum-verified media offloads to data-leakage guards and simulator fallbacks, every dataset and system state is verified before it is trusted."
+        },
+        {
+          lead: "Applied Engineering.",
+          body: "I build end-to-end tools—combining predictive ML/DL models, RAG assistants, human-in-the-loop approval gates, and real-time telemetry—designed around real operational workflows."
+        },
+        {
+          lead: "Field & Cross-Functional Discipline.",
+          body: "Experience across town planning/environmental consultancies, broadcast/film production, and international culinary exchange gives me calm troubleshooting, clear documentation, and reliable execution under tight deadlines."
+        }
+      ],
+      gallery: [
+        { src: PORTFOLIO_ASSETS.excavator, left: 11.5, top: 132, w: 17.5, ratio: "16/9", dur: "7.2s", delay: "0s", alt: "Hydraulic excavator telemetry diagnostics in Sarawak highlands for repAIr capstone" },
+        { src: PORTFOLIO_ASSETS.missionControl, left: 42.0, top: 108, w: 16.2, ratio: "16/10", dur: "8.4s", delay: "-1.6s", alt: "Akustika Mission Control dark workstation mirroring CLI telemetry sessions" },
+        { src: PORTFOLIO_ASSETS.coastalSurvey, left: 70.8, top: 138, w: 17.4, ratio: "16/9", dur: "6.8s", delay: "-2.9s", alt: "Sarawak coastline and mangrove baseline environmental field survey tripod" },
+        { src: PORTFOLIO_ASSETS.cloudRack, left: 4.8, top: 392, w: 12.6, ratio: "4/3", dur: "8.9s", delay: "-0.8s", alt: "RAID storage array and NVMe checksum offload hardware for cloud and DIT pipelines" },
+        { src: PORTFOLIO_ASSETS.filmDit, left: 79.8, top: 432, w: 14.8, ratio: "4/3", dur: "7.7s", delay: "-3.4s", alt: "Broadcast film set grip rigging and DIT media offload cart" },
+        { src: PORTFOLIO_ASSETS.propguardPlate, left: 11.8, top: 704, w: 18.0, ratio: "16/10", dur: "8.1s", delay: "-4.1s", alt: "PropGuard MT5 multi-timeframe candlestick and drawdown lockout interface schematic" },
+        { src: PORTFOLIO_ASSETS.sibuSurvey, left: 69.5, top: 700, w: 17.8, ratio: "4/3", dur: "6.5s", delay: "-2.2s", alt: "Sibu Sarawak riverfront urban socioeconomic and social impact survey documentation" }
+      ],
+      newsStrip: [
+        {
+          slug: "repair",
+          src: PORTFOLIO_ASSETS.excavator,
+          title: "repAIr Capstone: 48-Hour Hydraulic Excavator Failure Prediction (0.951 PR-AUC)",
+          alt: "Hydraulic excavator diagnostics tablet on Sarawak construction site"
+        },
+        {
+          slug: "akustika-mission-control",
+          src: PORTFOLIO_ASSETS.missionControl,
+          title: "Akustika Mission Control: Live SSE & xterm.js CLI Telemetry with Secret Redaction",
+          alt: "Dark terminal mission control dashboard with live session streams"
+        },
+        {
+          slug: "environmental-monitoring",
+          src: PORTFOLIO_ASSETS.coastalSurvey,
+          title: "ISMP Sarikei–Limbang & Mining EMR: Coastal Baseline and Environmental Audits",
+          alt: "Sarawak coastal estuary survey station for JPS Malaysia ISMP"
+        }
+      ],
+      timeline: [
+        {
+          label: "01 Audit",
+          src: PORTFOLIO_ASSETS.coastalSurvey,
+          heading: "Site & Data Audit",
+          body: "Every project starts with ground truth—mapping physical sensor behavior, regulatory compliance points, or household survey instruments before writing code or ingesting records.",
+          alt: "Coastal environmental monitoring tripod and field notebook in Sarawak"
+        },
+        {
+          label: "02 Ingest",
+          src: PORTFOLIO_ASSETS.cloudRack,
+          heading: "Checksum & Schema Ingestion",
+          body: "Structured metadata schemas in PostgreSQL and MongoDB Atlas paired with MD5/xxHash checksum validation and RAID/NAS/Cold redundancy prevent silent corruption.",
+          alt: "RAID storage array and portable NVMe drives for checksum-verified offloads"
+        },
+        {
+          label: "03 Model",
+          src: PORTFOLIO_ASSETS.repairPlate,
+          heading: "ML Modeling & Leakage Guards",
+          body: "Predictive LightGBM classifiers (0.951 PR-AUC), 1D-CNN hydraulic cycle checks, and SHAP explanations are built with strict temporal splits and leakage guards.",
+          alt: "repAIr predictive ML, 1D-CNN, and SHAP architecture diagram"
+        },
+        {
+          label: "04 Agent",
+          src: PORTFOLIO_ASSETS.propguardPlate,
+          heading: "Agentic RAG & Approval Gates",
+          body: "LangGraph + Gemini work-order generation, Chroma + fastembed manual citations, and PropGuard auto-lockout rules enforce human-in-the-loop safety and deterministic fallbacks.",
+          alt: "PropGuard automated drawdown risk guardrail and decision architecture"
+        },
+        {
+          label: "05 Stream",
+          src: PORTFOLIO_ASSETS.missionControl,
+          heading: "Real-Time Telemetry & UI",
+          body: "ESP32/Wokwi MQTT streams, Server-Sent Events (SSE), WebSockets, and embedded xterm.js + node-pty terminals surface live operational state inside responsive React interfaces.",
+          alt: "Real-time mission control console showing live CLI telemetry and waveforms"
+        },
+        {
+          label: "06 Verify",
+          src: PORTFOLIO_ASSETS.sibuSurvey,
+          heading: "Testing, Field Handover & Compliance",
+          body: "Playwright E2E, concurrency, and regression suites mirror the discipline of on-set DIT checklists and JPS/LCDA compliance reports—delivered clean and auditable.",
+          alt: "Field survey verification and documentation in Sibu Sarawak"
+        }
+      ],
+      bento: [
+        {
+          slug: "repair",
+          lead: true,
+          ratio: "16x9",
+          src: PORTFOLIO_ASSETS.excavator,
+          w: 686,
+          h: 386,
+          eyebrow: "Full-Stack & AI · Capstone (Team Ichiban)",
+          headline: "repAIr: 48-Hour Hydraulic<br class=\"d\">Excavator Failure Prediction &amp;<br class=\"d\">Supervisor-Gated RAG Agent",
+          dek: "Built with Python, FastAPI, PostgreSQL, React, LightGBM (0.951 PR-AUC), 1D-CNN cycle checks, SHAP explainability, LangGraph + Gemini work orders, Chroma RAG citations, and ESP32/Wokwi MQTT telemetry.",
+          alt: "Hydraulic excavator at Sarawak site paired with diagnostic telemetry tablet"
+        },
+        {
+          slug: "akustika-mission-control",
+          lead: false,
+          ratio: "16x9",
+          src: PORTFOLIO_ASSETS.missionControl,
+          w: 324,
+          h: 183,
+          eyebrow: "Full-Stack & AI · Real-Time Telemetry",
+          headline: "Akustika Mission Control:<br class=\"d\">SSE, xterm.js &amp; Lock-Guarded<br class=\"d\">CLI Session Mirroring",
+          dek: "Live Claude Code and Antigravity CLI telemetry hooks, atomic persistence, automatic secret redaction, and Playwright E2E regression suites.",
+          alt: "Akustika Mission Control multi-screen terminal telemetry workstation"
+        },
+        {
+          slug: "propguard-mt5",
+          lead: false,
+          ratio: "4x3",
+          src: PORTFOLIO_ASSETS.propguardPlate,
+          w: 324,
+          h: 244,
+          eyebrow: "Full-Stack & AI · Risk Engine",
+          headline: "PropGuard MT5: Drawdown<br class=\"d\">Auto-Lockout &amp; Local<br class=\"d\">Simulator Fallback",
+          dek: "Python 3.12, FastAPI, WebSockets, React 18, and TradingView Lightweight Charts wired to an MT5 IPC bridge with confluence bots.",
+          alt: "PropGuard MT5 candlestick chart and automated drawdown guardrail plate"
+        },
+        {
+          slug: "environmental-monitoring",
+          lead: false,
+          ratio: "16x9",
+          src: PORTFOLIO_ASSETS.coastalSurvey,
+          w: 324,
+          h: 182,
+          eyebrow: "Environmental · JPS · Sri Datai · Daya Rancang",
+          headline: "ISMP Sarikei–Limbang &amp;<br class=\"d\">Opencast Mining EMR<br class=\"d\">Compliance Audits",
+          dek: "Coastal baseline surveys for JPS Malaysia (2025), KCLD Kuching EMP audits, MEM-B1/BEM Ulu Balingian EMR, and BC3MW2 Coal Mine hydrology.",
+          alt: "Sarawak coastline environmental monitoring station"
+        },
+        {
+          slug: "film-production-dit",
+          lead: false,
+          ratio: "16x9",
+          src: PORTFOLIO_ASSETS.filmDit,
+          w: 324,
+          h: 182,
+          eyebrow: "DIT & Systems · Anak Kapal 47 · 21 Ways Film",
+          headline: "Broadcast DIT Checksums,<br class=\"d\">Grip Rigging &amp; Zero-Incident<br class=\"d\">Gear Logistics",
+          dek: "On-set MD5/xxHash offloads, redundant storage, clip metadata ingestion, lighting support, and call sheet execution (2021–2024).",
+          alt: "Cinema production set with DIT cart, dolly track, and lighting rigging"
+        }
+      ],
+      culture: [
+        { src: PORTFOLIO_ASSETS.excavator, w: 320, h: 202, alt: "Hydraulic excavator telemetry field testing in Sarawak" },
+        { src: PORTFOLIO_ASSETS.repairPlate, w: 280, h: 196, alt: "repAIr machine learning and LangGraph architecture schematic" },
+        { src: PORTFOLIO_ASSETS.cloudRack, w: 260, h: 310, alt: "RAID NAS cold storage and NVMe offload media bench" },
+        { src: PORTFOLIO_ASSETS.missionControl, w: 320, h: 202, alt: "Akustika Mission Control live telemetry terminal workstation" },
+        { src: PORTFOLIO_ASSETS.coastalSurvey, w: 300, h: 196, alt: "Sarawak mangrove estuary environmental monitoring tripod" },
+        { src: PORTFOLIO_ASSETS.filmDit, w: 270, h: 240, alt: "Broadcast film set grip rigging and DIT media cart" },
+        { src: PORTFOLIO_ASSETS.credentialsPlate, w: 260, h: 260, alt: "Sarawak to Chiba Japan exchange and safety credentials schematic" }
+      ]
+    };
+
+    const portfolioRows = PORTFOLIO_PROJECTS.map((project, idx) => ({
+      slug: project.slug,
+      name: project.name,
+      tag: `${project.category} · ${project.year}`,
+      typology: project.category.toUpperCase(),
+      location: project.location.toUpperCase(),
+      year: project.year,
+      note: project.badge ? `${project.badge} · ${project.scopeMetric}` : project.scopeMetric,
+      previewSrc: project.src,
+      tinted: true,
+      sub: project.dek,
+      isDefault: idx === 0
+    }));
+
+    (function init() {
+      // Section 1: Core Principles
+      const valuesGrid = document.getElementById("values-grid");
+      valuesGrid.innerHTML = DATA.values.map(v => `
+        <p class="value-item"><strong>${v.lead}</strong> ${v.body}</p>
+      `).join("");
+
+      // Section 2: Scattered Gallery
+      const galleryItems = document.getElementById("gallery-items");
+      galleryItems.innerHTML = DATA.gallery.map(item => `
+        <div class="float-photo" style="--x:${item.left}%; --y:${item.top}px; --w:${item.w}%; aspect-ratio:${item.ratio}; --dur:${item.dur}; --delay:${item.delay};">
+          <img src="${item.src}" alt="${item.alt}" loading="lazy" referrerpolicy="no-referrer">
+        </div>
+      `).join("");
+
+      // Section 3: Highlights Strip
+      const stripGrid = document.getElementById("strip-grid");
+      stripGrid.innerHTML = DATA.newsStrip.map(item => `
+        <a class="strip-item" href="./case-study.html?project=${encodeURIComponent(item.slug)}">
+          <div class="strip-thumb">
+            <img src="${item.src}" width="106" height="70" alt="${item.alt}" loading="lazy" referrerpolicy="no-referrer">
+          </div>
+          <h3 class="strip-title">${item.title}</h3>
+        </a>
+      `).join("");
+
+      // Section 4: Process Timeline
+      const timelineRow = document.getElementById("timeline-row");
+      const detailEl = document.getElementById("timeline-detail");
+      const detailHeading = document.getElementById("timeline-detail-heading");
+      const detailBody = document.getElementById("timeline-detail-body");
+      let activeStep = 0;
+
+      timelineRow.innerHTML = DATA.timeline.map((step, i) => `
+        <div class="timeline-col ${i === 0 ? "is-active" : ""}" data-step="${i}">
+          <button type="button" class="timeline-btn" role="tab" aria-selected="${i === 0 ? "true" : "false"}" aria-label="${step.label}: ${step.heading}" id="cell-tab-${i}">
+            <div class="timeline-media">
+              <img src="${step.src}" width="332" height="332" alt="${step.alt}" loading="lazy" referrerpolicy="no-referrer">
+            </div>
+            <span class="timeline-rule" aria-hidden="true"></span>
+            <span class="timeline-label">${step.label}</span>
+          </button>
+        </div>
+      `).join("");
+
+      const cols = Array.from(timelineRow.querySelectorAll(".timeline-col"));
+      const tabs = Array.from(timelineRow.querySelectorAll(".timeline-btn"));
+
+      function alignDetailToActive() {
+        const activeCol = cols[activeStep];
+        if (!activeCol) return;
+        if (window.innerWidth < 768) {
+          detailEl.style.marginLeft = "0px";
+        } else {
+          const maxLeft = Math.max(0, timelineRow.clientWidth - detailEl.offsetWidth);
+          const desired = Math.max(0, activeCol.offsetLeft - timelineRow.offsetLeft);
+          detailEl.style.marginLeft = Math.min(desired, maxLeft) + "px";
+        }
+      }
+
+      function setTimelineStep(idx, focusTab = false) {
+        if (idx === activeStep) return;
+        activeStep = idx;
+        cols.forEach((c, i) => {
+          c.classList.toggle("is-active", i === idx);
+          tabs[i].setAttribute("aria-selected", i === idx ? "true" : "false");
+        });
+        if (focusTab) tabs[idx].focus();
+
+        const step = DATA.timeline[idx];
+        detailEl.classList.add("is-switching");
+        setTimeout(() => {
+          detailHeading.textContent = step.heading;
+          detailBody.textContent = step.body;
+          alignDetailToActive();
+          detailEl.classList.remove("is-switching");
+        }, 160);
+      }
+
+      detailHeading.textContent = DATA.timeline[0].heading;
+      detailBody.textContent = DATA.timeline[0].body;
+      requestAnimationFrame(alignDetailToActive);
+
+      tabs.forEach((btn, i) => {
+        btn.addEventListener("click", () => setTimelineStep(i));
+        btn.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowRight") {
+            e.preventDefault();
+            setTimelineStep((i + 1) % tabs.length, true);
+          } else if (e.key === "ArrowLeft") {
+            e.preventDefault();
+            setTimelineStep((i - 1 + tabs.length) % tabs.length, true);
+          }
+        });
+      });
+
+      // Section 5: Bento Grid
+      const bentoGrid = document.getElementById("bento-grid");
+      bentoGrid.innerHTML = DATA.bento.map(card => `
+        <a href="./case-study.html?project=${encodeURIComponent(card.slug)}" class="bento-card ${card.lead ? "bento-card-lead" : "bento-card-sub"}">
+          <div class="bento-img-wrap ratio-${card.ratio}">
+            <img src="${card.src}" width="${card.w}" height="${card.h}" alt="${card.alt}" loading="lazy" referrerpolicy="no-referrer">
+          </div>
+          <p class="bento-eyebrow">${card.eyebrow}</p>
+          <h3 class="bento-title">${card.headline}</h3>
+          <p class="bento-dek">${card.dek}</p>
+        </a>
+      `).join("");
+
+      // Section 6: Culture Marquee
+      const marqueeTrack = document.getElementById("culture-marquee-track");
+      const groupHtml = `
+        <div class="culture-marquee-group">
+          ${DATA.culture.map(c => `
+            <div class="culture-item" style="width:${c.w}px; height:${c.h}px;">
+              <img src="${c.src}" width="${c.w}" height="${c.h}" alt="${c.alt}" loading="eager" referrerpolicy="no-referrer">
+            </div>
+          `).join("")}
+        </div>
+      `;
+      marqueeTrack.innerHTML = groupHtml + groupHtml.replace(/alt="[^"]*"/g, 'alt="" aria-hidden="true"');
+
+      // Section 7: Selected Work Directory
+      const folioList = document.getElementById("folio-list");
+      const dirWrap = document.getElementById("folio-directory-wrap");
+      const previewCard = document.getElementById("preview-card");
+      const previewBg = document.getElementById("preview-card-bg");
+      const previewTitle = document.getElementById("preview-title");
+      const previewSub = document.getElementById("preview-sub");
+      const previewMetaLeft = document.getElementById("preview-meta-left");
+      const previewMetaMid = document.getElementById("preview-meta-mid");
+      const previewMetaRight = document.getElementById("preview-meta-right");
+
+      folioList.innerHTML = portfolioRows.map((row, idx) => `
+        <li class="folio-row ${row.isDefault ? "is-active" : ""}" data-index="${idx}" tabindex="0">
+          <span class="folio-name">${row.name}</span>
+          <span class="folio-mid-note">${row.note || ""}</span>
+          <span class="folio-tag">${row.tag}</span>
+        </li>
+      `).join("");
+
+      const rows = Array.from(folioList.querySelectorAll(".folio-row"));
+      const defaultIdx = 0;
+      let currentIdx = defaultIdx;
+      let targetX = 691;
+      let currentX = 691;
+      let targetY = 0;
+      let currentY = 0;
+      let isHoveringList = false;
+
+      function getDefaultPreviewPos() {
+        const anchorRow = rows[2] || rows[0];
+        const wrapWidth = dirWrap.clientWidth || 1400;
+        const x = Math.round(wrapWidth * 0.48);
+        const y = anchorRow ? Math.max(0, anchorRow.offsetTop - 20) : 180;
+        return { x, y };
+      }
+
+      function applyPreviewContent(idx) {
+        const item = portfolioRows[idx];
+        if (!item) return;
+        rows.forEach((r, i) => r.classList.toggle("is-active", i === idx));
+        previewTitle.textContent = item.name.toUpperCase();
+        previewSub.textContent = item.sub;
+        if (previewMetaLeft) previewMetaLeft.textContent = item.typology;
+        if (previewMetaMid) previewMetaMid.textContent = item.location;
+        if (previewMetaRight) previewMetaRight.textContent = item.year;
+        previewBg.classList.toggle("is-tinted", Boolean(item.tinted));
+        previewBg.src = item.previewSrc;
+      }
+
+      function snapToDefault() {
+        const pos = getDefaultPreviewPos();
+        targetX = pos.x;
+        targetY = pos.y;
+        currentX = pos.x;
+        currentY = pos.y;
+        if (window.innerWidth >= 960) {
+          previewCard.style.transform = `translate3d(${currentX}px, ${currentY}px, 0)`;
+        }
+      }
+
+      const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const isCoarsePointer = window.matchMedia("(pointer: coarse)").matches;
+
+      rows.forEach((rowEl, idx) => {
+        const item = portfolioRows[idx];
+        const openCaseStudy = () => {
+          const slug = item?.slug || "repair";
+          window.location.href = `./case-study.html?project=${encodeURIComponent(slug)}`;
+        };
+
+        rowEl.addEventListener("mouseenter", () => {
+          if (window.innerWidth < 960 || prefersReduced || isCoarsePointer) return;
+          isHoveringList = true;
+          currentIdx = idx;
+          applyPreviewContent(idx);
+          const rowCenterY = rowEl.offsetTop + rowEl.offsetHeight / 2;
+          targetY = Math.max(0, Math.round(rowCenterY - previewCard.offsetHeight / 2));
+        });
+
+        rowEl.addEventListener("focus", () => {
+          applyPreviewContent(idx);
+        });
+
+        rowEl.addEventListener("click", openCaseStudy);
+        rowEl.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openCaseStudy();
+          }
+        });
+      });
+
+      dirWrap.addEventListener("mousemove", (e) => {
+        if (!isHoveringList || window.innerWidth < 960 || prefersReduced || isCoarsePointer) return;
+        const rect = dirWrap.getBoundingClientRect();
+        const relX = e.clientX - rect.left - previewCard.offsetWidth / 2;
+        const minX = Math.round(rect.width * 0.36);
+        const maxX = Math.round(rect.width * 0.60);
+        targetX = Math.max(minX, Math.min(maxX, relX));
+      });
+
+      folioList.addEventListener("mouseleave", () => {
+        if (window.innerWidth < 960 || prefersReduced || isCoarsePointer) return;
+        isHoveringList = false;
+        currentIdx = defaultIdx;
+        applyPreviewContent(currentIdx);
+        const pos = getDefaultPreviewPos();
+        targetX = pos.x;
+        targetY = pos.y;
+      });
+
+      function tickPreview() {
+        if (window.innerWidth >= 960) {
+          currentX += (targetX - currentX) * 0.12;
+          currentY += (targetY - currentY) * 0.14;
+          previewCard.style.transform = `translate3d(${currentX.toFixed(1)}px, ${currentY.toFixed(1)}px, 0)`;
+        }
+        requestAnimationFrame(tickPreview);
+      }
+
+      applyPreviewContent(defaultIdx);
+      requestAnimationFrame(() => {
+        snapToDefault();
+        if (!prefersReduced && !isCoarsePointer) {
+          requestAnimationFrame(tickPreview);
+        }
+      });
+
+      window.addEventListener("resize", () => {
+        alignDetailToActive();
+        if (!isHoveringList) snapToDefault();
+      });
+
+      // Footer interactions
+      const footerForm = document.getElementById("footer-form");
+      const footerEmail = document.getElementById("footer-email");
+      const footerSubmit = document.getElementById("footer-submit");
+      const footerStatus = document.getElementById("footer-status");
+
+      if (footerForm && footerEmail && footerSubmit && footerStatus) {
+        footerForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const emailVal = footerEmail.value.trim();
+
+          if (!isValidEmail(emailVal)) {
+            footerStatus.textContent = "Please enter a valid email address so Alim can reply.";
+            footerEmail.focus();
+            return;
+          }
+
+          footerSubmit.innerHTML = '<span aria-hidden="true">✓</span>';
+          footerStatus.textContent = `Request noted for ${emailVal} — you can also email lemmiy95@gmail.com directly.`;
+          footerForm.reset();
+
+          setTimeout(() => {
+            footerSubmit.innerHTML = '<span aria-hidden="true">→</span>';
+          }, 3500);
+        });
+      }
+
+      document.querySelectorAll("[data-copy-text]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const text = btn.getAttribute("data-copy-text");
+          const label = btn.getAttribute("data-copy-label") || "Contact";
+          if (navigator.clipboard && text) {
+            navigator.clipboard.writeText(text).catch(() => {});
+          }
+          if (footerStatus) {
+            footerStatus.textContent = `${label} copied: ${text}`;
+          }
+        });
+      });
+
+      // Top navigation menu dialog interaction
+      const navMenuBtn = document.getElementById("nav-menu-btn");
+      const navBackdrop = document.getElementById("nav-dialog-backdrop");
+      const navDialog = document.getElementById("nav-menu-dialog");
+      const navCloseBtn = document.getElementById("nav-dialog-close");
+      const navLinks = Array.from(document.querySelectorAll(".nav-dialog-link, #nav-dialog-cta"));
+      let closeTimer = null;
+
+      function openNavDialog() {
+        if (!navBackdrop || !navMenuBtn) return;
+        if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
+        navBackdrop.hidden = false;
+        navMenuBtn.setAttribute("aria-expanded", "true");
+        navMenuBtn.setAttribute("aria-label", "Close navigation menu");
+        document.body.style.overflow = "hidden";
+        requestAnimationFrame(() => {
+          navBackdrop.classList.add("is-open");
+          if (navCloseBtn) navCloseBtn.focus();
+        });
+      }
+
+      function closeNavDialog(restoreFocus = true) {
+        if (!navBackdrop || !navMenuBtn || navBackdrop.hidden) return;
+        navBackdrop.classList.remove("is-open");
+        navMenuBtn.setAttribute("aria-expanded", "false");
+        navMenuBtn.setAttribute("aria-label", "Open navigation menu");
+        document.body.style.overflow = "";
+        closeTimer = setTimeout(() => {
+          navBackdrop.hidden = true;
+          closeTimer = null;
+          if (restoreFocus) navMenuBtn.focus();
+        }, 200);
+      }
+
+      if (navMenuBtn && navBackdrop && navDialog) {
+        navMenuBtn.addEventListener("click", () => {
+          const isOpen = navMenuBtn.getAttribute("aria-expanded") === "true";
+          if (isOpen) closeNavDialog(true);
+          else openNavDialog();
+        });
+        if (navCloseBtn) navCloseBtn.addEventListener("click", () => closeNavDialog(true));
+        navBackdrop.addEventListener("click", (e) => {
+          if (e.target === navBackdrop) closeNavDialog(true);
+        });
+        navLinks.forEach((link) => {
+          link.addEventListener("click", () => closeNavDialog(false));
+        });
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && !navBackdrop.hidden) closeNavDialog(true);
+        });
+      }
+    })();
+  </script>
+</body>
 </html>

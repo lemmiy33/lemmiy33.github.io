@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stack &amp; Systems — Alim Nasrudin | Full-Stack AI, Cloud &amp; Field Operations</title>
+  <meta name="description" content="Interactive technology stack, data-integrity systems, and field compliance disciplines of Alim Nasrudin — Python, FastAPI, React, TypeScript, PostgreSQL, LightGBM, LangGraph, MongoDB Atlas, and MD5/xxHash pipelines.">
+  <meta property="og:title" content="Stack &amp; Systems — Alim Nasrudin">
+  <meta property="og:description" content="Explore the 16 technical and operational building blocks powering Alim Nasrudin's full-stack AI apps, cloud pipelines, and field compliance work.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Cormorant:wght@500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=Newsreader:opsz,wght@6..72,300;6..72,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink-black-1: #121212;
+      --ink-black-0: #0A0A0A;
+      --hair-dark: #2B2B2B;
+      --paper-white: #F5F5F3;
+      --cells-bg: #FAFAF8;
+      --bento-ink: #111111;
+      --bento-muted: #666666;
+      --lime-accent: #C8DE5B;
+      --index-grey: #D4D4D2;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+      --font-archivo: 'Archivo', 'Roboto Condensed', sans-serif;
+      --font-italic-serif: 'Instrument Serif', Georgia, serif;
+      --font-editorial-serif: 'Newsreader', Georgia, serif;
+      --font-wordmark: 'Cormorant', Georgia, serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; background: #000000; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: #000000;
+      color: var(--paper-white);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    a { color: inherit; }
+    button, input { font-family: inherit; }
+    a:focus-visible, button:focus-visible, input:focus-visible {
+      outline: 2px solid var(--lime-accent);
+      outline-offset: 2px;
+    }
+
+    /* Header */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 20px;
+      height: 52px;
+      background: rgba(12, 12, 12, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--hair-dark);
+    }
+
+    .site-brand {
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #D4D4D4;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .site-brand:hover { color: #FFFFFF; }
+
+    .top-actions { display: flex; align-items: center; gap: 10px; }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      height: 30px;
+      padding: 0 12px;
+      background: transparent;
+      border: 1px solid #3A3A3A;
+      color: #EDEDED;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
+    }
+
+    .nav-btn:hover { background: #EDEDED; color: #0A0A0A; border-color: #EDEDED; }
+
+    /* Nav Dialog */
+    dialog.nav-dialog {
+      width: min(560px, calc(100vw - 32px));
+      padding: 0;
+      border: 1px solid #333333;
+      background: #0F0F0F;
+      color: #F5F5F3;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.72);
+    }
+
+    dialog.nav-dialog::backdrop { background: rgba(0, 0, 0, 0.76); backdrop-filter: blur(6px); }
+
+    .nav-dialog-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 22px;
+      border-bottom: 1px solid #262626;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #A0A0A0;
+    }
+
+    .nav-close-btn {
+      background: transparent;
+      border: 1px solid #3A3A3A;
+      color: #F5F5F3;
+      padding: 5px 10px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .nav-close-btn:hover { background: #F5F5F3; color: #0A0A0A; }
+
+    .nav-list { list-style: none; margin: 0; padding: 8px 0; }
+    .nav-list li { border-bottom: 1px solid #1E1E1E; }
+    .nav-list li:last-child { border-bottom: 0; }
+    .nav-list a {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 15px 22px;
+      text-decoration: none;
+      color: #F5F5F3;
+      transition: background 140ms ease, padding-left 140ms ease;
+    }
+    .nav-list a:hover { background: #1A1A1A; padding-left: 28px; }
+    .nav-list .nav-title {
+      font-family: var(--font-archivo);
+      font-variation-settings: "wdth" 82, "wght" 500;
+      font-size: 20px;
+    }
+    .nav-list .nav-meta {
+      font-size: 12px;
+      color: #8C8C8C;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .nav-dialog-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 22px;
+      background: #141414;
+      border-top: 1px solid #262626;
+      font-size: 12px;
+      color: #9E9E9E;
+    }
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      padding: 9px 15px;
+      background: var(--lime-accent);
+      color: #111111;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .wrap {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Hero Band */
+    .stack-hero {
+      background: var(--ink-black-1);
+      padding: 56px 0 48px;
+      border-bottom: 1px solid var(--hair-dark);
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--lime-accent);
+      margin: 0 0 14px;
+    }
+
+    .hero-title {
+      margin: 0 0 16px;
+      font-family: var(--font-archivo);
+      font-variation-settings: "wdth" 76, "wght" 500;
+      font-size: clamp(38px, 5.2vw, 72px);
+      line-height: 0.98;
+      letter-spacing: -0.02em;
+      color: #F5F5F3;
+      max-width: 18ch;
+    }
+
+    .hero-title .italic-serif {
+      font-family: var(--font-italic-serif);
+      font-style: italic;
+      font-weight: 400;
+      color: var(--lime-accent);
+    }
+
+    .hero-dek {
+      margin: 0;
+      max-width: 66ch;
+      font-size: 15.5px;
+      line-height: 1.65;
+      color: #BEBEBA;
+    }
+
+    /* Interactive 4-Family Matrix + Sticky Specimen Panel */
+    .matrix-section {
+      background: var(--cells-bg);
+      color: var(--bento-ink);
+      padding: 56px 0 64px;
+      border-bottom: 1px solid #DEDED9;
+    }
+
+    .matrix-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.65fr);
+      gap: 32px;
+      align-items: start;
+    }
+
+    .family-block {
+      margin-bottom: 34px;
+    }
+
+    .family-block:last-child { margin-bottom: 0; }
+
+    .family-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid #D6D6D1;
+    }
+
+    .family-name {
+      margin: 0;
+      font-family: var(--font-archivo);
+      font-variation-settings: "wdth" 80, "wght" 600;
+      font-size: 20px;
+      color: #111111;
+    }
+
+    .family-code {
+      font-size: 11.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #6E6E6A;
+    }
+
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .swatch-tile {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 138px;
+      padding: 14px;
+      background: #FFFFFF;
+      border: 1px solid #DCDCD6;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 140ms ease, transform 140ms ease, background 140ms ease;
+    }
+
+    .swatch-tile:hover {
+      border-color: #111111;
+      transform: translateY(-2px);
+    }
+
+    .swatch-tile.is-active {
+      background: #121212;
+      color: #F5F5F3;
+      border-color: #121212;
+    }
+
+    .swatch-chip-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .swatch-dot {
+      width: 12px;
+      height: 12px;
+      border: 1px solid rgba(0, 0, 0, 0.2);
+    }
+
+    .swatch-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      color: #777773;
+    }
+
+    .swatch-tile.is-active .swatch-code { color: var(--lime-accent); }
+
+    .swatch-title {
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.3;
+      margin: 0 0 6px;
+    }
+
+    .swatch-tag {
+      font-size: 11.5px;
+      color: #6B6B67;
+    }
+
+    .swatch-tile.is-active .swatch-tag { color: #BDBDB7; }
+
+    /* Sticky Specimen Inspector */
+    .specimen-panel {
+      position: sticky;
+      top: 72px;
+      background: #121212;
+      color: #F5F5F3;
+      border: 1px solid #2A2A2A;
+      padding: 24px;
+    }
+
+    .spec-kicker {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--lime-accent);
+      padding-bottom: 12px;
+      border-bottom: 1px solid #2A2A2A;
+      margin-bottom: 16px;
+    }
+
+    .spec-img-wrap {
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: #080808;
+      border: 1px solid #2A2A2A;
+      margin-bottom: 16px;
+    }
+
+    .spec-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .spec-title {
+      margin: 0 0 8px;
+      font-family: var(--font-archivo);
+      font-variation-settings: "wdth" 82, "wght" 600;
+      font-size: 24px;
+      line-height: 1.15;
+    }
+
+    .spec-summary {
+      margin: 0 0 16px;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: #C7C7C2;
+    }
+
+    .spec-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding: 14px 0;
+      border-top: 1px solid #282828;
+      border-bottom: 1px solid #282828;
+      margin-bottom: 18px;
+    }
+
+    .spec-meta-label {
+      display: block;
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #8D8D88;
+      margin-bottom: 3px;
+    }
+
+    .spec-meta-val {
+      font-size: 13px;
+      font-weight: 500;
+      color: #F5F5F3;
+    }
+
+    .spec-link {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      padding: 11px 16px;
+      background: var(--lime-accent);
+      color: #111111;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .spec-link:hover { background: #D7EA77; }
+
+    /* Lower Filterable 8-Card Study Grid */
+    .studies-section {
+      background: #F2F2EE;
+      color: #111111;
+      padding: 60px 0 72px;
+    }
+
+    .studies-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 28px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #D2D2CC;
+    }
+
+    .studies-title {
+      margin: 0;
+      font-family: var(--font-archivo);
+      font-variation-settings: "wdth" 78, "wght" 500;
+      font-size: clamp(28px, 3vw, 40px);
+      line-height: 1.05;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      padding: 8px 13px;
+      background: #FFFFFF;
+      border: 1px solid #C8C8C2;
+      color: #222222;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .filter-btn:hover { border-color: #111111; }
+
+    .filter-btn.is-active {
+      background: #111111;
+      color: #F5F5F3;
+      border-color: #111111;
+    }
+
+    .studies-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .study-card {
+      background: #FFFFFF;
+      border: 1px solid #DCDCD6;
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 160ms ease, border-color 160ms ease;
+    }
+
+    .study-card:hover {
+      transform: translateY(-3px);
+      border-color: #111111;
+    }
+
+    .study-img {
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: #141414;
+    }
+
+    .study-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .study-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .study-cat {
+      font-size: 11px;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: #6A6A66;
+    }
+
+    .study-name {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+
+    .study-desc {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #555551;
+    }
+
+    /* Shared NASRUDIN Footer */
+    .site-footer {
+      background: var(--index-grey);
+      color: #161616;
+      padding: 56px 0 28px;
+      border-top: 1px solid #B8B8B4;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(260px, 1.4fr);
+      gap: 28px;
+      padding-bottom: 42px;
+      border-bottom: 1px solid #3C3C3C;
+    }
+
+    .footer-col-title {
+      font-size: 11.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #4D4D4A;
+      margin: 0 0 12px;
+    }
+
+    .footer-links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 14px;
+    }
+
+    .footer-links a,
+    .footer-links button {
+      background: none;
+      border: 0;
+      padding: 0;
+      text-align: left;
+      text-decoration: none;
+      color: #161616;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .footer-links a:hover,
+    .footer-links button:hover { text-decoration: underline; }
+
+    .footer-form-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .footer-input {
+      flex: 1;
+      min-width: 0;
+      height: 38px;
+      padding: 0 12px;
+      border: 1px solid #3C3C3C;
+      background: #F4F4F0;
+      color: #111111;
+      font-size: 13.5px;
+    }
+
+    .footer-submit {
+      height: 38px;
+      padding: 0 16px;
+      background: #141414;
+      color: #F5F5F3;
+      border: 1px solid #141414;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .footer-submit:hover { background: #2D2D2D; }
+
+    .footer-status {
+      min-height: 18px;
+      margin: 8px 0 0;
+      font-size: 12.5px;
+      color: #2A2A27;
+    }
+
+    .footer-bottom-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 16px 0 8px;
+      font-size: 12px;
+      color: #3E3E3B;
+    }
+
+    .footer-wordmark {
+      margin: 8px 0 0;
+      font-family: var(--font-wordmark);
+      font-size: clamp(42px, 13.8vw, 205px);
+      line-height: 0.84;
+      font-weight: 500;
+      letter-spacing: -0.025em;
+      color: #111111;
+      text-align: center;
+      user-select: none;
+    }
+
+    @media (max-width: 1080px) {
+      .matrix-layout { grid-template-columns: 1fr; }
+      .specimen-panel { position: static; }
+      .studies-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 700px) {
+      .swatch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .studies-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .site-brand { font-size: 11px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top-bar">
+    <a href="./index.html" class="site-brand">Alim Nasrudin · Kuching, Sarawak</a>
+    <div class="top-actions">
+      <a href="./about.html" class="nav-btn">About</a>
+      <button type="button" class="nav-btn nav-menu-btn" id="open-nav-btn" aria-haspopup="dialog">Menu</button>
+    </div>
+  </header>
+
+  <dialog class="nav-dialog" id="site-nav-dialog" aria-label="Site navigation">
+    <div class="nav-dialog-head">
+      <span>Alim Nasrudin · Portfolio Index</span>
+      <button type="button" class="nav-close-btn" id="close-nav-btn">Close</button>
+    </div>
+    <ul class="nav-list">
+      <li><a href="./index.html"><span class="nav-title">01. Home</span><span class="nav-meta">Overview</span></a></li>
+      <li><a href="./work.html"><span class="nav-title">02. Selected Work</span><span class="nav-meta">7 Projects</span></a></li>
+      <li><a href="./materials.html"><span class="nav-title">03. Stack &amp; Systems</span><span class="nav-meta">Tech &amp; Integrity</span></a></li>
+      <li><a href="./practice.html"><span class="nav-title">04. Workflow &amp; Process</span><span class="nav-meta">Engineering &amp; Field</span></a></li>
+      <li><a href="./about.html"><span class="nav-title">05. About &amp; Credentials</span><span class="nav-meta">Profile &amp; Safety</span></a></li>
+      <li><a href="./inquiries.html"><span class="nav-title">06. Contact</span><span class="nav-meta">Kuching / Remote</span></a></li>
+    </ul>
+    <div class="nav-dialog-foot">
+      <span>Kuching, Sarawak, Malaysia · MYT (UTC+8)</span>
+      <a href="./inquiries.html" class="nav-cta">Get in Touch</a>
+    </div>
+  </dialog>
+
+  <main>
+    <section class="stack-hero">
+      <div class="wrap">
+        <p class="eyebrow">03 · Stack &amp; Systems Catalog</p>
+        <h1 class="hero-title">Technical stack &amp; <span class="italic-serif">verified systems</span></h1>
+        <p class="hero-dek">
+          Sixteen production building blocks spanning machine learning, full-stack TypeScript/Python web applications, real-time telemetry, checksum-verified storage pipelines, and Sarawak field compliance protocols. Select any tile to inspect how it is deployed in live case studies.
+        </p>
+      </div>
+    </section>
+
+    <section class="matrix-section" aria-label="Interactive stack specimen catalog">
+      <div class="wrap matrix-layout">
+        <div id="families-container"></div>
+
+        <aside class="specimen-panel" id="specimen-panel" aria-live="polite">
+          <div class="spec-kicker">
+            <span id="spec-family">Backend, AI &amp; ML</span>
+            <span id="spec-code">AI-01</span>
+          </div>
+          <div class="spec-img-wrap">
+            <img id="spec-img" src="./src/assets/images/excavator_ai_telemetry_1797333227818.jpg" alt="Selected stack specimen preview" referrerpolicy="no-referrer">
+          </div>
+          <h2 class="spec-title" id="spec-title">Python &amp; FastAPI</h2>
+          <p class="spec-summary" id="spec-summary"></p>
+          <div class="spec-meta">
+            <div>
+              <span class="spec-meta-label">Verification Rule</span>
+              <span class="spec-meta-val" id="spec-rule">Typed schemas &amp; pytest</span>
+            </div>
+            <div>
+              <span class="spec-meta-label">Primary Case Study</span>
+              <span class="spec-meta-val" id="spec-project">repAIr (Team Ichiban)</span>
+            </div>
+          </div>
+          <a href="./case-study.html?project=repair" class="spec-link" id="spec-link">Open Case Study Monograph →</a>
+        </aside>
+      </div>
+    </section>
+
+    <section class="studies-section" aria-label="Applied system studies">
+      <div class="wrap">
+        <div class="studies-head">
+          <div>
+            <p class="eyebrow" style="color:#5B6A1A;margin-bottom:6px;">Applied Implementations</p>
+            <h2 class="studies-title">System &amp; Field Proof Points</h2>
+          </div>
+          <div class="filter-bar" role="group" aria-label="Filter system studies">
+            <button type="button" class="filter-btn is-active" data-filter="All">All</button>
+            <button type="button" class="filter-btn" data-filter="AI & ML">AI &amp; ML</button>
+            <button type="button" class="filter-btn" data-filter="Systems">Systems</button>
+            <button type="button" class="filter-btn" data-filter="Environmental">Environmental</button>
+            <button type="button" class="filter-btn" data-filter="Field Ops">Field Ops</button>
+          </div>
+        </div>
+        <div class="studies-grid" id="studies-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <h3 class="footer-col-title">Work</h3>
+          <ul class="footer-links">
+            <li><a href="./work.html">Selected Work (7)</a></li>
+            <li><a href="./case-study.html?project=repair">repAIr Capstone</a></li>
+            <li><a href="./materials.html">Stack &amp; Systems</a></li>
+            <li><a href="./practice.html">Workflow &amp; Process</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-col-title">Profile</h3>
+          <ul class="footer-links">
+            <li><a href="./about.html">About Alim</a></li>
+            <li><a href="./about.html#credentials">Education &amp; Credentials</a></li>
+            <li><a href="./index.html">Home</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-col-title">Connect</h3>
+          <ul class="footer-links">
+            <li><a href="./inquiries.html">Contact Form</a></li>
+            <li><button type="button" id="copy-email-btn">Copy Email (lemmiy95@gmail.com)</button></li>
+            <li><button type="button" id="copy-phone-btn">Copy Phone (+60 11-2131 4121)</button></li>
+            <li><a href="#top" id="back-to-top-link">Back to Top ↑</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-col-title">Request Full CV &amp; Repo Index</h3>
+          <p style="margin:0;font-size:13.5px;line-height:1.5;color:#2E2E2B;">Enter your email for Alim Nasrudin’s CV PDF, GitHub walkthroughs, and availability in Kuching or remote roles.</p>
+          <form id="footer-cv-form" novalidate>
+            <div class="footer-form-row">
+              <label for="footer-email" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;">Email address</label>
+              <input id="footer-email" type="email" class="footer-input" placeholder="you@company.com" autocomplete="email" required>
+              <button type="submit" class="footer-submit">Request</button>
+            </div>
+            <p class="footer-status" id="footer-status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom-meta">
+        <span>Md ’Alim Akmal bin Md Nasrudin · Kuching, Sarawak, Malaysia</span>
+        <span style="display:flex;gap:16px;">
+          <a href="https://linkedin.com/in/lemmiy" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://github.com/lemmiy33" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </span>
+      </div>
+
+      <p class="footer-wordmark" aria-hidden="true">NASRUDIN</p>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { PORTFOLIO_ASSETS, isValidEmail } from './src/portfolio-logic.ts';
+
+    const FAMILIES = [
+      {
+        name: 'Backend, AI & ML',
+        code: 'FAMILY 01 · PREDICTIVE & AGENTIC',
+        items: [
+          {
+            code: 'AI-01',
+            title: 'Python & FastAPI',
+            tag: 'Async APIs & IPC',
+            color: '#C8DE5B',
+            img: PORTFOLIO_ASSETS.excavator,
+            summary: 'High-throughput Python 3.12 and FastAPI services powering ML inference endpoints, WebSocket streams, and MT5 IPC bridges with strict Pydantic validation.',
+            rule: 'Typed schemas + simulator fallback',
+            project: 'repAIr & PropGuard MT5',
+            slug: 'repair',
+          },
+          {
+            code: 'AI-02',
+            title: 'LightGBM & 1D-CNN',
+            tag: '0.951 PR-AUC · Cycles',
+            color: '#A5C75B',
+            img: PORTFOLIO_ASSETS.repairPlate,
+            summary: '48-hour hydraulic excavator failure prediction using LightGBM (0.951 PR-AUC) paired with 1D-CNN hydraulic cycle waveform anomaly checks.',
+            rule: 'Time-series leakage guards',
+            project: 'repAIr (Capstone)',
+            slug: 'repair',
+          },
+          {
+            code: 'AI-03',
+            title: 'SHAP & Leakage Guards',
+            tag: 'Explainable ML',
+            color: '#7E9E4A',
+            img: PORTFOLIO_ASSETS.repairPlate,
+            summary: 'Per-prediction SHAP feature attribution surfaced directly for field technicians, guarded against temporal data leakage during train/test splits.',
+            rule: 'Audit-logged feature attributions',
+            project: 'repAIr (Capstone)',
+            slug: 'repair',
+          },
+          {
+            code: 'AI-04',
+            title: 'LangGraph, Gemini & RAG',
+            tag: 'Chroma + fastembed',
+            color: '#5B783A',
+            img: PORTFOLIO_ASSETS.excavator,
+            summary: 'LangGraph + Gemini work-order generation grounded in Chroma + fastembed manual search with exact page citations and mandatory supervisor approval gates.',
+            rule: 'Human-in-the-loop approval',
+            project: 'repAIr (Capstone)',
+            slug: 'repair',
+          },
+        ],
+      },
+      {
+        name: 'Frontend & Real-Time',
+        code: 'FAMILY 02 · INTERACTIVE TELEMETRY',
+        items: [
+          {
+            code: 'FE-01',
+            title: 'React 18 & TypeScript',
+            tag: 'Typed Web Apps',
+            color: '#6393D4',
+            img: PORTFOLIO_ASSETS.missionControl,
+            summary: 'Modular React 18 + TypeScript operator interfaces built for real-time telemetry, diagnostics review, risk monitoring, and clean keyboard navigation.',
+            rule: 'Strict TS + Playwright E2E',
+            project: 'Akustika & PropGuard',
+            slug: 'akustika-mission-control',
+          },
+          {
+            code: 'FE-02',
+            title: 'Express & SSE Hooks',
+            tag: 'Live CLI Mirroring',
+            color: '#4E7BB8',
+            img: PORTFOLIO_ASSETS.missionControl,
+            summary: 'Express backend ingesting Claude Code and Antigravity CLI telemetry hooks and broadcasting live Server-Sent Events (SSE) with atomic lock-guarded state.',
+            rule: 'Atomic locks + secret redaction',
+            project: 'Akustika Mission Control',
+            slug: 'akustika-mission-control',
+          },
+          {
+            code: 'FE-03',
+            title: 'xterm.js & node-pty',
+            tag: 'Embedded Terminal',
+            color: '#3B6399',
+            img: PORTFOLIO_ASSETS.missionControl,
+            summary: 'Full interactive terminal embedded directly inside the Mission Control dashboard with live token/context usage tracking and concurrency test coverage.',
+            rule: 'Concurrency & regression tests',
+            project: 'Akustika Mission Control',
+            slug: 'akustika-mission-control',
+          },
+          {
+            code: 'FE-04',
+            title: 'WebSockets & Charts',
+            tag: 'TradingView Lightweight',
+            color: '#294A78',
+            img: PORTFOLIO_ASSETS.propguardPlate,
+            summary: 'Low-latency WebSocket market streaming into TradingView Lightweight Charts with multi-timeframe confluence bots and automated drawdown lockouts.',
+            rule: 'Deterministic auto-close rules',
+            project: 'PropGuard MT5',
+            slug: 'propguard-mt5',
+          },
+        ],
+      },
+      {
+        name: 'Data, Cloud & Integrity',
+        code: 'FAMILY 03 · STORAGE & VERIFICATION',
+        items: [
+          {
+            code: 'DC-01',
+            title: 'PostgreSQL',
+            tag: 'Relational Persistence',
+            color: '#D49A57',
+            img: PORTFOLIO_ASSETS.repairPlate,
+            summary: 'Normalized PostgreSQL schemas storing asset telemetry logs, prediction runs, supervisor work-order approvals, and audit trails.',
+            rule: 'Transactional integrity',
+            project: 'repAIr (Capstone)',
+            slug: 'repair',
+          },
+          {
+            code: 'DC-02',
+            title: 'MongoDB Atlas Vector',
+            tag: 'Clusters & Indexes',
+            color: '#BE8240',
+            img: PORTFOLIO_ASSETS.cloudRack,
+            summary: 'MongoDB Atlas cluster deployment, vector search index configuration, structured metadata schemas, and Web3/on-chain transaction audit hygiene.',
+            rule: 'Schema & index verification',
+            project: 'AI & Cloud Pipelines',
+            slug: 'ai-cloud-pipelines',
+          },
+          {
+            code: 'DC-03',
+            title: 'ESP32 / Wokwi MQTT',
+            tag: 'Edge Sensor Telemetry',
+            color: '#A16B31',
+            img: PORTFOLIO_ASSETS.excavator,
+            summary: 'Real-time hydraulic pressure, temperature, and vibration telemetry streamed from ESP32 / Wokwi sensor nodes over MQTT into diagnostic pipelines.',
+            rule: 'Heartbeat & simulator fallback',
+            project: 'repAIr (Capstone)',
+            slug: 'repair',
+          },
+          {
+            code: 'DC-04',
+            title: 'MD5/xxHash & RAID/NAS',
+            tag: 'Zero-Loss Offloads',
+            color: '#825323',
+            img: PORTFOLIO_ASSETS.cloudRack,
+            summary: 'High-integrity data offload pipelines enforcing MD5/xxHash checksum validation across redundant RAID, NAS, and cold archive tiers.',
+            rule: 'Dual-copy checksum parity',
+            project: 'AI & Cloud Pipelines',
+            slug: 'ai-cloud-pipelines',
+          },
+        ],
+      },
+      {
+        name: 'Field, Safety & Compliance',
+        code: 'FAMILY 04 · SARAWAK & BROADCAST OPS',
+        items: [
+          {
+            code: 'FO-01',
+            title: 'ISMP / EMP / EMR Audits',
+            tag: 'JPS · Mining · Dams',
+            color: '#57A78F',
+            img: PORTFOLIO_ASSETS.coastalSurvey,
+            summary: 'ISMP Sarikei–Limbang coastal baselines (JPS Malaysia 2025), KCLD EMP audits, MEM-B1/BEM Ulu Balingian EMR audits, Sut Nikal Dam, and BC3MW2 runoff inspections.',
+            rule: 'Geotagged evidence logs',
+            project: 'Environmental Compliance',
+            slug: 'environmental-monitoring',
+          },
+          {
+            code: 'FO-02',
+            title: 'SIA & Household Census',
+            tag: 'LCDA / PELITA · MINCO',
+            color: '#418C76',
+            img: PORTFOLIO_ASSETS.sibuSurvey,
+            summary: 'Socioeconomic surveys, household enumeration, site photography, and stakeholder validation for Labuan–Sabah Bridge, Bukit Assek SIA, and Kampung Dato Resettlement.',
+            rule: 'Cross-checked field enumerations',
+            project: 'Socioeconomic & SIA',
+            slug: 'socioeconomic-sia-surveys',
+          },
+          {
+            code: 'FO-03',
+            title: 'On-Set DIT & Rigging',
+            tag: 'Anak Kapal 47 · 21 Ways',
+            color: '#2F705D',
+            img: PORTFOLIO_ASSETS.filmDit,
+            summary: 'Checksum-verified media offloads, clip metadata ingestion, camera/grip rigging, lighting support, call sheets, and mission-critical gear logistics with zero major safety incidents.',
+            rule: 'Zero-incident set discipline',
+            project: 'Film Production & DIT',
+            slug: 'film-production-dit',
+          },
+          {
+            code: 'FO-04',
+            title: 'BOSIET & NIOSH SITI',
+            tag: 'Safety & Field Tickets',
+            color: '#215445',
+            img: PORTFOLIO_ASSETS.credentialsPlate,
+            summary: 'Certified in Tropical BOSIET with EBS (SMTC Malaysia), NIOSH SITI (NIOSH-SITI007364), Electrical Wiring standards, Smart Fertigation, and Class D Driving License.',
+            rule: 'HSE & site compliance ready',
+            project: 'About & Credentials',
+            slug: 'environmental-monitoring',
+          },
+        ],
+      },
+    ];
+
+    const STUDIES = [
+      {
+        cat: 'AI & ML',
+        name: 'repAIr Predictive Maintenance',
+        desc: 'LightGBM (0.951 PR-AUC) + 1D-CNN hydraulic cycle diagnostics with SHAP and Chroma RAG.',
+        img: PORTFOLIO_ASSETS.excavator,
+        href: './case-study.html?project=repair',
+      },
+      {
+        cat: 'Systems',
+        name: 'Akustika CLI Mission Control',
+        desc: 'SSE hook mirroring, embedded xterm.js + node-pty terminal, atomic locks, and secret redaction.',
+        img: PORTFOLIO_ASSETS.missionControl,
+        href: './case-study.html?project=akustika-mission-control',
+      },
+      {
+        cat: 'AI & ML',
+        name: 'PropGuard MT5 Risk Guardian',
+        desc: 'Automated drawdown auto-close/lockout engine, MT5 IPC bridge, and local simulator fallback.',
+        img: PORTFOLIO_ASSETS.propguardPlate,
+        href: './case-study.html?project=propguard-mt5',
+      },
+      {
+        cat: 'Systems',
+        name: 'Atlas Vector & Checksum Pipeline',
+        desc: 'MongoDB Atlas vector indexing, MD5/xxHash verification, and RAID/NAS/Cold redundancy.',
+        img: PORTFOLIO_ASSETS.cloudRack,
+        href: './case-study.html?project=ai-cloud-pipelines',
+      },
+      {
+        cat: 'Field Ops',
+        name: 'Broadcast DIT & Grip Logistics',
+        desc: 'On-set clip metadata ingestion, lighting/grip rigging, and zero-incident broadcast operations.',
+        img: PORTFOLIO_ASSETS.filmDit,
+        href: './case-study.html?project=film-production-dit',
+      },
+      {
+        cat: 'Environmental',
+        name: 'ISMP Sarikei–Limbang Coastal Baseline',
+        desc: '2025 JPS Malaysia coastal documentation plus EMP, mining EMR, and hydrology compliance audits.',
+        img: PORTFOLIO_ASSETS.coastalSurvey,
+        href: './case-study.html?project=environmental-monitoring',
+      },
+      {
+        cat: 'Field Ops',
+        name: 'Sibu SIA & Resettlement Census',
+        desc: 'Bukit Assek Redevelopment SIA, Kampung Dato household interviews, and Labuan–Sabah surveys.',
+        img: PORTFOLIO_ASSETS.sibuSurvey,
+        href: './case-study.html?project=socioeconomic-sia-surveys',
+      },
+      {
+        cat: 'Environmental',
+        name: 'HSE & Sarawak–Chiba Readiness',
+        desc: 'Tropical BOSIET with EBS, NIOSH-SITI007364, Electrical Wiring, and Sakura-shi exchange discipline.',
+        img: PORTFOLIO_ASSETS.credentialsPlate,
+        href: './about.html#safety-licenses',
+      },
+    ];
+
+    const familiesContainer = document.getElementById('families-container');
+    const specFamily = document.getElementById('spec-family');
+    const specCode = document.getElementById('spec-code');
+    const specImg = document.getElementById('spec-img');
+    const specTitle = document.getElementById('spec-title');
+    const specSummary = document.getElementById('spec-summary');
+    const specRule = document.getElementById('spec-rule');
+    const specProject = document.getElementById('spec-project');
+    const specLink = document.getElementById('spec-link');
+
+    let activeTileBtn = null;
+
+    function selectSpecimen(familyName, item, btn) {
+      if (activeTileBtn) activeTileBtn.classList.remove('is-active');
+      activeTileBtn = btn;
+      btn.classList.add('is-active');
+
+      specFamily.textContent = familyName;
+      specCode.textContent = item.code;
+      specImg.src = item.img;
+      specImg.alt = `${item.title} visual plate`;
+      specTitle.textContent = item.title;
+      specSummary.textContent = item.summary;
+      specRule.textContent = item.rule;
+      specProject.textContent = item.project;
+      specLink.href = `./case-study.html?project=${item.slug}`;
+    }
+
+    FAMILIES.forEach((fam, fIdx) => {
+      const section = document.createElement('div');
+      section.className = 'family-block';
+      section.innerHTML = `
+        <div class="family-head">
+          <h2 class="family-name">${fam.name}</h2>
+          <span class="family-code">${fam.code}</span>
+        </div>
+        <div class="swatch-grid"></div>
+      `;
+      const grid = section.querySelector('.swatch-grid');
+      fam.items.forEach((item, iIdx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'swatch-tile';
+        btn.innerHTML = `
+          <div class="swatch-chip-bar">
+            <span class="swatch-dot" style="background:${item.color};"></span>
+            <span class="swatch-code">${item.code}</span>
+          </div>
+          <div>
+            <div class="swatch-title">${item.title}</div>
+            <div class="swatch-tag">${item.tag}</div>
+          </div>
+        `;
+        btn.addEventListener('click', () => selectSpecimen(fam.name, item, btn));
+        grid.appendChild(btn);
+        if (fIdx === 0 && iIdx === 0) {
+          selectSpecimen(fam.name, item, btn);
+        }
+      });
+      familiesContainer.appendChild(section);
+    });
+
+    // Render studies grid
+    const studiesGrid = document.getElementById('studies-grid');
+    function renderStudies(filter) {
+      studiesGrid.innerHTML = '';
+      const filtered = filter === 'All' ? STUDIES : STUDIES.filter((s) => s.cat === filter);
+      filtered.forEach((study) => {
+        const a = document.createElement('a');
+        a.href = study.href;
+        a.className = 'study-card';
+        a.innerHTML = `
+          <div class="study-img">
+            <img src="${study.img}" alt="${study.name}" referrerpolicy="no-referrer" loading="lazy">
+          </div>
+          <div class="study-body">
+            <span class="study-cat">${study.cat}</span>
+            <h3 class="study-name">${study.name}</h3>
+            <p class="study-desc">${study.desc}</p>
+          </div>
+        `;
+        studiesGrid.appendChild(a);
+      });
+    }
+
+    renderStudies('All');
+
+    document.querySelectorAll('.filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        renderStudies(btn.dataset.filter || 'All');
+      });
+    });
+
+    // Nav dialog
+    const navDialog = document.getElementById('site-nav-dialog');
+    document.getElementById('open-nav-btn')?.addEventListener('click', () => navDialog.showModal());
+    document.getElementById('close-nav-btn')?.addEventListener('click', () => navDialog.close());
+    navDialog.addEventListener('click', (e) => {
+      if (e.target === navDialog) navDialog.close();
+    });
+
+    // Footer actions
+    const statusEl = document.getElementById('footer-status');
+    document.getElementById('copy-email-btn')?.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText('lemmiy95@gmail.com');
+        statusEl.textContent = 'Copied lemmiy95@gmail.com to clipboard.';
+      } catch {
+        statusEl.textContent = 'Email: lemmiy95@gmail.com';
+      }
+    });
+
+    document.getElementById('copy-phone-btn')?.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText('+60 11-2131 4121');
+        statusEl.textContent = 'Copied +60 11-2131 4121 to clipboard.';
+      } catch {
+        statusEl.textContent = 'Phone: +60 11-2131 4121';
+      }
+    });
+
+    document.getElementById('back-to-top-link')?.addEventListener('click', (e) => {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    document.getElementById('footer-cv-form')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('footer-email');
+      const email = input.value.trim();
+      if (!isValidEmail(email)) {
+        statusEl.textContent = 'Please enter a valid email address.';
+        return;
+      }
+      statusEl.textContent = `CV & portfolio index request logged for ${email}.`;
+      input.value = '';
+    });
+  </script>
+</body>
+</html>
